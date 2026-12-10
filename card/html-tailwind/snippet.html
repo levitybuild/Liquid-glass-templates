@@ -1,19 +1,22 @@
-<div class="inline-flex p-5">
-  <article
-    data-lg-card
-    class="w-[320px] p-6 rounded-3xl bg-white/65 dark:bg-zinc-900/65 border border-slate-900/10 dark:border-white/15 shadow-lg flex flex-col gap-2"
-  >
-    <div class="text-[11px] font-semibold tracking-wider text-sky-600 dark:text-sky-400">
-      OPTICAL LAYER
+<div class="relative w-[380px] max-w-full overflow-hidden rounded-3xl bg-neutral-100 p-7 dark:bg-neutral-900">
+  <div class="pointer-events-none absolute inset-0 flex items-center opacity-85">
+    <div class="lg-card-marquee">
+      <span class="mx-2 rounded-full bg-[#0a6cff] px-4 py-2 text-xs font-bold tracking-wider text-white">REFRACTION</span>
+      <span class="mx-2 rounded-full bg-rose-600 px-4 py-2 text-xs font-bold tracking-wider text-white">DISPERSION</span>
+      <span class="mx-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold tracking-wider text-white">OPTICS</span>
+      <span class="mx-2 rounded-full bg-amber-500 px-4 py-2 text-xs font-bold tracking-wider text-white">FRESNEL</span>
+      <span class="mx-2 rounded-full bg-[#0a6cff] px-4 py-2 text-xs font-bold tracking-wider text-white">REFRACTION</span>
+      <span class="mx-2 rounded-full bg-rose-600 px-4 py-2 text-xs font-bold tracking-wider text-white">DISPERSION</span>
+      <span class="mx-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold tracking-wider text-white">OPTICS</span>
+      <span class="mx-2 rounded-full bg-amber-500 px-4 py-2 text-xs font-bold tracking-wider text-white">FRESNEL</span>
     </div>
-    <h3 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-zinc-100">
-      Refractive Glass Surface
-    </h3>
-    <p class="text-[13px] leading-relaxed text-slate-900/70 dark:text-zinc-300/80">
-      Combines multi-pass backdrop saturation, directional rim highlights, and gentle spring-damped parallax as your cursor moves across the plane.
-    </p>
-    <div class="mt-2 text-xs font-mono text-slate-900/50 dark:text-zinc-400">
-      16px Blur · 1.45× Saturate
+  </div>
+  <div data-glass-card data-glass-host class="relative z-10 rounded-2xl border border-black/8 bg-white/70 p-6 shadow-lg backdrop-blur-md dark:border-white/12 dark:bg-neutral-900/70">
+    <div class="mb-3 flex items-center justify-between">
+      <span class="text-[11px] font-bold tracking-wider text-[#0a6cff]">LIVE OPTICS</span>
+      <span class="text-[11px] text-neutral-500">WebGL2</span>
     </div>
-  </article>
+    <h3 class="mb-2 text-lg font-semibold text-neutral-900 dark:text-white">Dynamic Refraction</h3>
+    <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">Watch real DOM color bands actively bend and stretch through the glass bevel height field in real time.</p>
+  </div>
 </div>

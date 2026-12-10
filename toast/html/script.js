@@ -1,28 +1,22 @@
-import { attachGlassToastStack } from './effect.js';
-
-export function initGlassToastStacks(root = document) {
-  const cleanups = [];
-  root.querySelectorAll('[data-lg-toast-demo]').forEach((wrap) => {
-    const stack = wrap.querySelector('[data-lg-toast-stack]');
-    const toggleBtn = wrap.querySelector('[data-lg-toast-toggle]');
-    if (!stack) return;
-    const ctrl = attachGlassToastStack(stack);
-    let open = false;
-    const onToggle = () => {
-      open = !open;
-      ctrl.setExpanded(open);
-    };
-    toggleBtn?.addEventListener('click', onToggle);
-    cleanups.push(() => {
-      toggleBtn?.removeEventListener('click', onToggle);
-      ctrl.destroy();
-    });
+import { initGlassToasts, attachGlassToast } from "./effect.js";
+const cleanups = initGlassToasts(document);
+const btn = document.querySelector("[data-toast-notify]");
+const stack = document.querySelector("[data-toast-stack]");
+if (btn && stack) {
+  const TITLES = ["Event created", "Message sent", "Hollis joined the board", "Invoice paid"];
+  let idx = 0;
+  btn.addEventListener("click", () => {
+    const title = TITLES[idx++ % TITLES.length];
+    const toast = document.createElement("div");
+    toast.className = "lg-toast-item";
+    toast.setAttribute("data-glass-toast", "");
+    toast.setAttribute("data-glass-host", "");
+    toast.innerHTML = `<div class="lg-toast-body"><h4 class="lg-toast-title">${title}</h4><p class="lg-toast-desc">Just now</p></div><button type="button" class="lg-toast-action">Dismiss</button>`;
+    toast.querySelector(".lg-toast-action").onclick = () => toast.remove();
+    stack.prepend(toast);
+    const h = attachGlassToast(toast);
+    cleanups.push(() => h.destroy());
+    setTimeout(() => { toast.remove(); }, 5000);
   });
-  return () => cleanups.forEach((fn) => fn());
 }
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => initGlassToastStacks());
-} else {
-  initGlassToastStacks();
-}
+window.addEventListener("beforeunload", () => cleanups.forEach((fn) => fn()));

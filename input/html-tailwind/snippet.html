@@ -1,32 +1,17 @@
-<div class="inline-flex items-center gap-2.5 p-5">
-  <div
-    data-lg-input-wrap
-    class="relative inline-flex items-center w-[240px] h-11 pl-3.5 pr-2.5 rounded-[14px] bg-white/75 dark:bg-white/10 border border-slate-900/10 dark:border-white/15"
-  >
-    <input
-      type="text"
-      placeholder="Enter project slug..."
-      value="liquid-glass"
-      aria-label="Project slug"
-      data-lg-input
-      class="w-full bg-transparent outline-none text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-900/40 dark:placeholder:text-zinc-400/50"
-    />
-    <button
-      type="button"
-      data-lg-input-clear
-      aria-label="Clear input"
-      class="shrink-0 w-6 h-6 rounded-full bg-slate-900/10 dark:bg-white/15 text-slate-900/65 dark:text-zinc-100 inline-flex items-center justify-center cursor-pointer"
-    >
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-        <path d="M18 6L6 18M6 6l12 12" />
+<div class="flex w-full justify-center p-5">
+  <form class="flex w-[360px] max-w-full flex-col gap-2.5" onsubmit="event.preventDefault()">
+    <label class="text-[13px] font-semibold text-neutral-900 dark:text-white">Email address</label>
+    <div data-glass-input-host data-glass-host class="flex h-12 items-center rounded-full border border-black/10 bg-white/60 px-4 backdrop-blur-md dark:border-white/14 dark:bg-white/8">
+      <svg class="mr-2.5 size-[18px] shrink-0 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
       </svg>
-    </button>
-  </div>
-  <button
-    type="button"
-    data-lg-input-validate
-    class="h-11 px-3.5 rounded-[14px] border border-slate-900/10 dark:border-white/15 bg-white/70 dark:bg-white/10 text-xs font-medium text-slate-900 dark:text-zinc-100 cursor-pointer"
-  >
-    Test Empty Shake
-  </button>
+      <input type="email" placeholder="you@example.com" class="flex-1 border-0 bg-transparent text-sm text-neutral-900 outline-none placeholder:text-neutral-400 dark:text-white" required />
+    </div>
+    <div class="mt-1.5 flex justify-end">
+      <button type="submit" class="h-10 cursor-pointer rounded-full bg-[#0a6cff] px-5 text-[13px] font-semibold text-white outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF]">
+        Subscribe
+      </button>
+    </div>
+  </form>
 </div>

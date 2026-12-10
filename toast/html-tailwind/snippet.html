@@ -1,43 +1,18 @@
-<div class="w-[340px] p-5 flex flex-col gap-3 select-none" data-lg-toast-demo>
-  <div class="flex justify-end">
-    <button
-      type="button"
-      data-lg-toast-toggle
-      class="h-[30px] px-3 rounded-full border border-slate-900/10 dark:border-white/15 bg-white/80 dark:bg-zinc-900/75 text-xs font-medium text-slate-900 dark:text-zinc-100 cursor-pointer"
-    >
-      Toggle Stack
-    </button>
-  </div>
-  <div data-lg-toast-stack class="w-full min-h-[88px]">
-    <div
-      data-lg-toast-item
-      class="h-16 px-4 rounded-[18px] bg-white/80 dark:bg-zinc-900/75 border border-slate-900/10 dark:border-white/15 shadow-md flex items-center gap-3"
-    >
-      <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+<div class="flex flex-col items-center gap-5 p-6">
+  <button type="button" data-toast-notify class="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-black/10 bg-white/70 px-6 text-[15px] font-semibold text-neutral-900 shadow-sm backdrop-blur-md outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] dark:border-white/14 dark:bg-white/10 dark:text-white">
+    <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+    </svg>
+    <span>Notify</span>
+  </button>
+  <div data-toast-stack class="flex w-[340px] max-w-full flex-col gap-3">
+    <div data-glass-toast data-glass-host class="flex items-center justify-between rounded-2xl border border-black/8 bg-white/65 p-4 shadow-md backdrop-blur-md dark:border-white/12 dark:bg-neutral-900/70">
       <div>
-        <div class="text-[13px] font-semibold text-slate-900 dark:text-zinc-100">Build checkpoint synced</div>
-        <div class="text-xs text-slate-900/55 dark:text-zinc-400">liquidglass/toast pushed to main</div>
+        <h4 class="text-sm font-semibold text-neutral-900 dark:text-white">Event created</h4>
+        <p class="text-xs text-neutral-500">Friday, June 12 at 10:00</p>
       </div>
-    </div>
-    <div
-      data-lg-toast-item
-      class="h-16 px-4 rounded-[18px] bg-white/80 dark:bg-zinc-900/75 border border-slate-900/10 dark:border-white/15 shadow-md flex items-center gap-3"
-    >
-      <span class="w-2 h-2 rounded-full bg-sky-500 shrink-0"></span>
-      <div>
-        <div class="text-[13px] font-semibold text-slate-900 dark:text-zinc-100">OKLab palette compiled</div>
-        <div class="text-xs text-slate-900/55 dark:text-zinc-400">7 spectral stops ready on GPU</div>
-      </div>
-    </div>
-    <div
-      data-lg-toast-item
-      class="h-16 px-4 rounded-[18px] bg-white/80 dark:bg-zinc-900/75 border border-slate-900/10 dark:border-white/15 shadow-md flex items-center gap-3"
-    >
-      <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
-      <div>
-        <div class="text-[13px] font-semibold text-slate-900 dark:text-zinc-100">Spring damping locked</div>
-        <div class="text-xs text-slate-900/55 dark:text-zinc-400">ω = 18 rad/s · ζ = 0.72</div>
-      </div>
+      <button type="button" class="cursor-pointer text-xs font-semibold text-[#0a6cff]">Undo</button>
     </div>
   </div>
 </div>
