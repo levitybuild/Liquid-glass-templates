@@ -1,0 +1,56 @@
+.lg-tabs-demo {
+  display: inline-flex;
+  padding: 20px;
+}
+
+.lg-tabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  user-select: none;
+}
+
+.lg-tabs-lens {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.lg-tab {
+  position: relative;
+  z-index: 1;
+  height: 34px;
+  padding: 0 16px;
+  border: none;
+  background: transparent;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(15, 23, 42, 0.55);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.lg-tab[aria-selected="true"] {
+  color: #0f172a;
+}
+
+html.dark .lg-tabs {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .lg-tabs-lens {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+html.dark .lg-tab {
+  color: rgba(244, 244, 245, 0.55);
+}
+
+html.dark .lg-tab[aria-selected="true"] {
+  color: #ffffff;
+}

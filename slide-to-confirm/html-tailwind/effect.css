@@ -1,0 +1,24 @@
+[data-lg-slide-track] {
+  position: relative;
+  transform-origin: left center;
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+[data-lg-slide-knob] {
+  will-change: transform;
+  transform-origin: center;
+}
+
+[data-lg-slide-track][data-dragging="true"] [data-lg-slide-knob] {
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-lg-slide-track],
+  [data-lg-slide-knob] {
+    transition: transform 150ms ease;
+  }
+}

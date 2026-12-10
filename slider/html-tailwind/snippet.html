@@ -1,0 +1,24 @@
+<div class="w-[280px] p-5 flex flex-col gap-2.5 select-none">
+  <div class="flex justify-between text-[13px] font-medium text-slate-900/75 dark:text-zinc-300">
+    <span>Refraction Strength</span>
+    <span data-lg-slider-value class="tabular-nums font-mono">64%</span>
+  </div>
+  <div
+    class="relative h-8 flex items-center cursor-pointer outline-none"
+    role="slider"
+    tabindex="0"
+    aria-label="Refraction Strength"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="64"
+    data-lg-slider
+  >
+    <div data-lg-slider-track class="relative w-full h-1.5 rounded-full bg-slate-900/10 dark:bg-white/15">
+      <div data-lg-slider-fill class="h-full rounded-full bg-sky-600 dark:bg-sky-400"></div>
+      <div
+        data-lg-slider-thumb
+        class="absolute top-1/2 left-0 w-[30px] h-5 rounded-full bg-white border border-black/10 shadow-md pointer-events-none"
+      ></div>
+    </div>
+  </div>
+</div>
