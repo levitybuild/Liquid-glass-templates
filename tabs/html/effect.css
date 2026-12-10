@@ -1,35 +1,25 @@
-[data-lg-tabs] {
+/* Liquid Glass Tabs & Sliding Magnifying Lens Rules */
+[data-glass-host] {
   position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
 }
 
-[data-lg-tabs-lens] {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 0;
-  pointer-events: none;
-  will-change: transform, width;
-  transform-origin: center;
-  border-radius: 9999px;
-  backdrop-filter: blur(12px) saturate(1.4);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.06);
-  transition: box-shadow 180ms ease;
+[data-glass-moving] [data-glass-highlight] {
+  opacity: 0 !important;
 }
 
-[data-lg-tabs-lens][data-moving="true"] {
-  box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+[data-glass-moving] [role="radio"],
+[data-glass-moving] [role="tab"] {
+  transition: none !important;
 }
 
-html.dark [data-lg-tabs-lens] {
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+[data-glass-traveling] [role="radio"][aria-checked="true"],
+[data-glass-traveling] [role="tab"][aria-selected="true"] {
+  color: #737373 !important;
+}
+
+html.dark [data-glass-traveling] [role="radio"][aria-checked="true"],
+html.dark [data-glass-traveling] [role="tab"][aria-selected="true"] {
+  color: #a3a3a3 !important;
 }

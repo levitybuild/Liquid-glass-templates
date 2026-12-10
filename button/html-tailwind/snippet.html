@@ -1,25 +1,75 @@
-<div class="inline-flex flex-wrap items-center justify-center gap-3 p-5">
-  <button
-    type="button"
-    data-glass-button
-    class="inline-flex items-center justify-center h-10 px-5 rounded-full text-sm font-medium tracking-tight cursor-pointer select-none border border-black/10 dark:border-white/15 bg-white/65 dark:bg-white/10 text-zinc-900 dark:text-zinc-100 backdrop-blur-md shadow-sm"
-  >
-    <span class="relative z-10">Clear Glass</span>
-  </button>
+<div class="flex flex-col items-center gap-7 p-5">
+  <div class="flex flex-wrap items-center justify-center gap-4">
+    <button
+      type="button"
+      data-glass-button
+      data-material="clear"
+      data-tint="0"
+      data-pull="true"
+      data-toggle-play
+      class="inline-flex h-16 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full border border-black/10 bg-white/60 px-8 text-lg font-semibold whitespace-nowrap text-neutral-900 shadow-sm backdrop-blur-md select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+    >
+      <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+      </svg>
+      <span data-glass-label>Play</span>
+    </button>
 
-  <button
-    type="button"
-    data-glass-button
-    class="inline-flex items-center justify-center h-10 px-5 rounded-full text-sm font-medium tracking-tight cursor-pointer select-none border border-sky-400/40 bg-sky-400/15 text-sky-700 dark:text-sky-300 backdrop-blur-md shadow-sm"
-  >
-    <span class="relative z-10">Tinted Accent</span>
-  </button>
+    <button
+      type="button"
+      data-glass-button
+      data-material="clear"
+      data-tint="0.2"
+      data-pull="true"
+      aria-label="Add"
+      class="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-white/60 text-neutral-900 shadow-sm backdrop-blur-md select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+    >
+      <svg class="size-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </button>
 
-  <button
-    type="button"
-    data-glass-button
-    class="inline-flex items-center justify-center h-10 px-5 rounded-full text-sm font-medium tracking-tight cursor-pointer select-none border border-zinc-900 dark:border-zinc-100 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 shadow-sm"
-  >
-    <span class="relative z-10">Solid Ink</span>
-  </button>
+    <button
+      type="button"
+      data-glass-button
+      data-material="clear"
+      data-tint="0.2"
+      data-pull="true"
+      class="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-6 text-[15px] font-semibold whitespace-nowrap text-neutral-900 shadow-sm backdrop-blur-md select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+    >
+      <span data-glass-label>Hold and drag</span>
+    </button>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-center gap-4">
+    <button
+      type="button"
+      data-glass-button
+      data-material="tinted"
+      data-pull="true"
+      class="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0a6cff] px-6 text-[15px] font-semibold whitespace-nowrap text-white select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF]"
+    >
+      <span data-glass-label>Continue</span>
+    </button>
+
+    <button
+      type="button"
+      data-glass-button
+      data-material="tinted"
+      data-pull="true"
+      class="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-neutral-900 px-6 text-[15px] font-semibold whitespace-nowrap text-white select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] dark:bg-white dark:text-neutral-900"
+    >
+      <span data-glass-label>Publish</span>
+    </button>
+
+    <button
+      type="button"
+      data-glass-button
+      data-material="tinted"
+      data-pull="true"
+      class="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-rose-600 px-6 text-[15px] font-semibold whitespace-nowrap text-white select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF]"
+    >
+      <span data-glass-label>Delete</span>
+    </button>
+  </div>
 </div>

@@ -1,9 +1,25 @@
 <div class="lg-tabs-demo">
-  <div class="lg-tabs" role="tablist" aria-label="View mode" data-lg-tabs>
-    <div class="lg-tabs-lens" data-lg-tabs-lens aria-hidden="true"></div>
-    <button type="button" role="tab" aria-selected="true" class="lg-tab">Overview</button>
-    <button type="button" role="tab" aria-selected="false" class="lg-tab">Optics</button>
-    <button type="button" role="tab" aria-selected="false" class="lg-tab">Tokens</button>
-    <button type="button" role="tab" aria-selected="false" class="lg-tab">Shaders</button>
+  <div class="lg-tabs-metric">
+    <p class="lg-tabs-figure">
+      <span data-tabs-value>52.1</span>
+      <span class="lg-tabs-unit">km</span>
+    </p>
+    <p class="lg-tabs-caption">Distance this <span data-tabs-period>week</span></p>
+  </div>
+
+  <div role="radiogroup" aria-label="Range" data-glass-host data-glass-tabs class="lg-tabs-track">
+    <button type="button" role="radio" aria-checked="false" data-value="day" class="lg-tab-item">
+      <span class="lg-tab-label">Day</span>
+    </button>
+    <button type="button" role="radio" aria-checked="true" data-value="week" class="lg-tab-item is-selected">
+      <span aria-hidden="true" data-glass-highlight class="lg-tab-pill"></span>
+      <span class="lg-tab-label">Week</span>
+    </button>
+    <button type="button" role="radio" aria-checked="false" data-value="month" class="lg-tab-item">
+      <span class="lg-tab-label">Month</span>
+    </button>
+    <button type="button" role="radio" aria-checked="false" data-value="year" class="lg-tab-item">
+      <span class="lg-tab-label">Year</span>
+    </button>
   </div>
 </div>

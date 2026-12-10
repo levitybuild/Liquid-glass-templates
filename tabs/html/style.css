@@ -1,56 +1,115 @@
 .lg-tabs-demo {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
   padding: 20px;
 }
 
-.lg-tabs {
+.lg-tabs-metric {
+  text-align: center;
+}
+
+.lg-tabs-figure {
+  margin: 0;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #171717;
+}
+
+html.dark .lg-tabs-figure {
+  color: #ffffff;
+}
+
+.lg-tabs-unit {
+  margin-left: 6px;
+  font-size: 24px;
+  font-weight: 500;
+  color: #737373;
+}
+
+.lg-tabs-caption {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #525252;
+}
+
+html.dark .lg-tabs-caption {
+  color: #a3a3a3;
+}
+
+.lg-tabs-track {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   padding: 4px;
   border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.06);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  user-select: none;
+  background: rgba(0, 0, 0, 0.05);
 }
 
-.lg-tabs-lens {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+html.dark .lg-tabs-track {
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.lg-tab {
+.lg-tab-item {
   position: relative;
-  z-index: 1;
-  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
   padding: 0 16px;
   border: none;
-  background: transparent;
   border-radius: 9999px;
-  font-size: 13px;
-  font-weight: 500;
-  color: rgba(15, 23, 42, 0.55);
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  transition: color 160ms ease;
+  user-select: none;
+  outline: none;
+  color: #737373;
+  transition: color 0.2s ease;
 }
 
-.lg-tab[aria-selected="true"] {
-  color: #0f172a;
+.lg-tab-item:hover {
+  color: #171717;
 }
 
-html.dark .lg-tabs {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.12);
+.lg-tab-item.is-selected {
+  color: #171717;
 }
 
-html.dark .lg-tabs-lens {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.18);
+html.dark .lg-tab-item {
+  color: #a3a3a3;
 }
 
-html.dark .lg-tab {
-  color: rgba(244, 244, 245, 0.55);
-}
-
-html.dark .lg-tab[aria-selected="true"] {
+html.dark .lg-tab-item:hover,
+html.dark .lg-tab-item.is-selected {
   color: #ffffff;
+}
+
+.lg-tab-item:focus-visible {
+  outline: 2px solid #3291ff;
+}
+
+.lg-tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #ffffff;
+}
+
+html.dark .lg-tab-pill {
+  background: #404040;
+}
+
+.lg-tab-label {
+  position: relative;
+  z-index: 20;
 }

@@ -1,37 +1,17 @@
-import { attachActionDroplet } from './effect.js';
+import { attachGlassActionButton } from './effect.js';
 
-export function initActionButtons(root = document) {
-  const cleanups = [];
-  root.querySelectorAll('[data-lg-action]').forEach((el) => {
-    const pill = el.querySelector('[data-lg-pill]');
-    const label = el.querySelector('[data-lg-label]');
-    const ctrl = attachActionDroplet(el);
+const btn = document.querySelector('[data-glass-action]');
+const resetBtn = document.querySelector('[data-action-reset]');
 
-    const onClick = () => {
-      if (el.dataset.state !== 'idle') return;
-      ctrl.setState('pending');
-      if (label) label.textContent = 'Deploying...';
-      setTimeout(() => {
-        ctrl.setState('success');
-        if (label) label.textContent = 'Deployed';
-        setTimeout(() => {
-          ctrl.setState('idle');
-          if (label) label.textContent = 'Deploy Release';
-        }, 1600);
-      }, 1100);
-    };
-
-    pill?.addEventListener('click', onClick);
-    cleanups.push(() => {
-      pill?.removeEventListener('click', onClick);
-      ctrl.destroy();
-    });
+if (btn) {
+  const ctrl = attachGlassActionButton(btn, {
+    material: btn.dataset.material || 'tinted',
+    onAction: () => new Promise((resolve) => setTimeout(resolve, 1400)),
   });
-  return () => cleanups.forEach((fn) => fn());
-}
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => initActionButtons());
-} else {
-  initActionButtons();
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => ctrl.reset());
+  }
+
+  window.addEventListener('beforeunload', () => ctrl.destroy());
 }

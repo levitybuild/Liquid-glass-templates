@@ -1,11 +1,75 @@
-<div class="lg-btn-row">
-  <button type="button" class="lg-btn lg-btn--clear" data-glass-button>
-    <span>Clear Glass</span>
-  </button>
-  <button type="button" class="lg-btn lg-btn--tinted" data-glass-button>
-    <span>Tinted Accent</span>
-  </button>
-  <button type="button" class="lg-btn lg-btn--solid" data-glass-button>
-    <span>Solid Ink</span>
-  </button>
+<div class="lg-btn-showcase">
+  <div class="lg-btn-row">
+    <button
+      type="button"
+      class="lg-btn lg-btn--xl lg-btn--clear"
+      data-glass-button
+      data-material="clear"
+      data-tint="0"
+      data-pull="true"
+      data-toggle-play
+    >
+      <svg class="lg-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+      </svg>
+      <span data-glass-label>Play</span>
+    </button>
+
+    <button
+      type="button"
+      class="lg-btn lg-btn--lg lg-btn--icon lg-btn--clear"
+      data-glass-button
+      data-material="clear"
+      data-tint="0.2"
+      data-pull="true"
+      aria-label="Add"
+    >
+      <svg class="lg-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="lg-btn lg-btn--lg lg-btn--clear"
+      data-glass-button
+      data-material="clear"
+      data-tint="0.2"
+      data-pull="true"
+    >
+      <span data-glass-label>Hold and drag</span>
+    </button>
+  </div>
+
+  <div class="lg-btn-row">
+    <button
+      type="button"
+      class="lg-btn lg-btn--lg lg-btn--tinted-blue"
+      data-glass-button
+      data-material="tinted"
+      data-pull="true"
+    >
+      <span data-glass-label>Continue</span>
+    </button>
+
+    <button
+      type="button"
+      class="lg-btn lg-btn--lg lg-btn--tinted-ink"
+      data-glass-button
+      data-material="tinted"
+      data-pull="true"
+    >
+      <span data-glass-label>Publish</span>
+    </button>
+
+    <button
+      type="button"
+      class="lg-btn lg-btn--lg lg-btn--tinted-rose"
+      data-glass-button
+      data-material="tinted"
+      data-pull="true"
+    >
+      <span data-glass-label>Delete</span>
+    </button>
+  </div>
 </div>

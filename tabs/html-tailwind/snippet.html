@@ -1,46 +1,63 @@
-<div class="inline-flex p-5">
+<div class="flex flex-col items-center gap-8 p-5">
+  <div class="text-center">
+    <p class="text-6xl font-semibold tracking-tight text-neutral-900 tabular-nums dark:text-white">
+      <span data-tabs-value>52.1</span><span class="ml-1.5 text-2xl font-medium text-neutral-500">km</span>
+    </p>
+    <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+      Distance this <span data-tabs-period>week</span>
+    </p>
+  </div>
+
   <div
-    class="relative inline-flex items-center p-1 rounded-full bg-slate-900/5 dark:bg-white/10 border border-slate-900/10 dark:border-white/15 select-none"
-    role="tablist"
-    aria-label="View mode"
-    data-lg-tabs
+    role="radiogroup"
+    aria-label="Range"
+    data-glass-host
+    data-glass-tabs
+    class="relative isolate inline-flex items-center gap-1 rounded-full bg-black/[0.05] p-1 dark:bg-white/[0.08]"
   >
-    <div
-      data-lg-tabs-lens
-      aria-hidden="true"
-      class="bg-white/90 dark:bg-white/15 border border-black/5 dark:border-white/20"
-    ></div>
     <button
       type="button"
-      role="tab"
-      aria-selected="true"
-      class="relative z-10 h-[34px] px-4 rounded-full text-[13px] font-medium text-slate-900/55 dark:text-zinc-400 aria-selected:text-slate-900 dark:aria-selected:text-white transition-colors cursor-pointer"
+      role="radio"
+      aria-checked="false"
+      data-value="day"
+      class="relative inline-flex h-10 cursor-pointer items-center justify-center rounded-full px-4 text-sm font-semibold whitespace-nowrap text-neutral-500 transition-colors duration-200 outline-none select-none hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-[#3291FF] dark:text-neutral-400 dark:hover:text-white"
     >
-      Overview
+      <span class="relative z-20">Day</span>
     </button>
+
     <button
       type="button"
-      role="tab"
-      aria-selected="false"
-      class="relative z-10 h-[34px] px-4 rounded-full text-[13px] font-medium text-slate-900/55 dark:text-zinc-400 aria-selected:text-slate-900 dark:aria-selected:text-white transition-colors cursor-pointer"
+      role="radio"
+      aria-checked="true"
+      data-value="week"
+      class="relative inline-flex h-10 cursor-pointer items-center justify-center rounded-full px-4 text-sm font-semibold whitespace-nowrap text-neutral-900 transition-colors duration-200 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] dark:text-white"
     >
-      Optics
+      <span
+        aria-hidden="true"
+        data-glass-highlight
+        class="absolute inset-0 rounded-full bg-white dark:bg-neutral-700"
+      ></span>
+      <span class="relative z-20">Week</span>
     </button>
+
     <button
       type="button"
-      role="tab"
-      aria-selected="false"
-      class="relative z-10 h-[34px] px-4 rounded-full text-[13px] font-medium text-slate-900/55 dark:text-zinc-400 aria-selected:text-slate-900 dark:aria-selected:text-white transition-colors cursor-pointer"
+      role="radio"
+      aria-checked="false"
+      data-value="month"
+      class="relative inline-flex h-10 cursor-pointer items-center justify-center rounded-full px-4 text-sm font-semibold whitespace-nowrap text-neutral-500 transition-colors duration-200 outline-none select-none hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-[#3291FF] dark:text-neutral-400 dark:hover:text-white"
     >
-      Tokens
+      <span class="relative z-20">Month</span>
     </button>
+
     <button
       type="button"
-      role="tab"
-      aria-selected="false"
-      class="relative z-10 h-[34px] px-4 rounded-full text-[13px] font-medium text-slate-900/55 dark:text-zinc-400 aria-selected:text-slate-900 dark:aria-selected:text-white transition-colors cursor-pointer"
+      role="radio"
+      aria-checked="false"
+      data-value="year"
+      class="relative inline-flex h-10 cursor-pointer items-center justify-center rounded-full px-4 text-sm font-semibold whitespace-nowrap text-neutral-500 transition-colors duration-200 outline-none select-none hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-[#3291FF] dark:text-neutral-400 dark:hover:text-white"
     >
-      Shaders
+      <span class="relative z-20">Year</span>
     </button>
   </div>
 </div>

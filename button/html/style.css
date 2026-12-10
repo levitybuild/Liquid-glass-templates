@@ -1,70 +1,112 @@
+.lg-btn-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 20px;
+}
+
 .lg-btn-row {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 20px;
+  gap: 16px;
 }
 
 .lg-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 20px;
+  flex-shrink: 0;
   border-radius: 9999px;
-  font-size: 14px;
-  font-weight: 500;
+  font-family: inherit;
+  font-weight: 600;
   letter-spacing: -0.01em;
+  white-space: nowrap;
   cursor: pointer;
   user-select: none;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  transition: background-color 180ms ease, border-color 180ms ease;
+  outline: none;
+  border: 1px solid transparent;
+  transition: opacity 0.2s ease;
 }
 
-.lg-btn > span {
-  position: relative;
-  z-index: 1;
+.lg-btn:focus-visible {
+  outline: 2px solid #3291ff;
+  outline-offset: 2px;
 }
 
+.lg-btn--lg {
+  height: 48px;
+  padding: 0 24px;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.lg-btn--xl {
+  height: 64px;
+  padding: 0 32px;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.lg-btn--icon {
+  width: 48px;
+  padding: 0;
+}
+
+.lg-btn-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.lg-btn--xl .lg-btn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Fallback appearance before WebGL2 paints frame 1 */
 .lg-btn--clear {
-  background: rgba(255, 255, 255, 0.62);
-  color: #111827;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-}
-
-.lg-btn--tinted {
-  background: rgba(24, 200, 255, 0.16);
-  border-color: rgba(24, 200, 255, 0.38);
-  color: #0369a1;
-  box-shadow: 0 8px 24px rgba(24, 200, 255, 0.14);
-}
-
-.lg-btn--solid {
-  background: #111827;
-  border-color: #111827;
-  color: #ffffff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  border-color: rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.6);
+  color: #171717;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 html.dark .lg-btn--clear {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
-html.dark .lg-btn--tinted {
-  background: rgba(24, 200, 255, 0.18);
-  border-color: rgba(56, 189, 248, 0.35);
-  color: #7dd3fc;
+.lg-btn--clear[data-glass-tone='light'] {
+  color: #171717;
 }
 
-html.dark .lg-btn--solid {
-  background: #f4f4f5;
-  border-color: #f4f4f5;
-  color: #09090b;
+.lg-btn--clear[data-glass-tone='dark'] {
+  color: #ffffff;
+}
+
+/* Tinted materials pass their CSS background straight into the WebGL2 glass shader */
+.lg-btn--tinted-blue {
+  background: #0a6cff;
+  color: #ffffff;
+}
+
+.lg-btn--tinted-ink {
+  background: #171717;
+  color: #ffffff;
+}
+
+html.dark .lg-btn--tinted-ink {
+  background: #ffffff;
+  color: #171717;
+}
+
+.lg-btn--tinted-rose {
+  background: #e11d48;
+  color: #ffffff;
 }

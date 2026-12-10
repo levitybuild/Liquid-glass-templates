@@ -1,62 +1,68 @@
-[data-lg-pull] {
+/* Liquid Glass Surface Optical Rules — unlayered readiness overrides */
+[data-glass-tempo="quick"] {
+  --glass-swap-time: 0.25s;
+  --glass-swap-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --glass-letter-time: 0.25s;
+  --glass-letter-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-glass-tempo="default"] {
+  --glass-swap-time: 0.38s;
+  --glass-swap-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --glass-letter-time: 0.4s;
+  --glass-letter-ease: ease-out;
+}
+
+[data-glass-host] {
   position: relative;
-  overflow: hidden;
-  will-change: transform;
-  transform-origin: center;
-  touch-action: manipulation;
-  --lg-px: 50%;
-  --lg-py: 50%;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
 }
 
-[data-lg-pull]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    140px circle at var(--lg-px) var(--lg-py),
-    rgba(255, 255, 255, 0.55),
-    rgba(255, 255, 255, 0.14) 45%,
-    transparent 72%
-  );
-  opacity: 0;
-  transition: opacity 220ms ease;
+/* Once WebGL2 renders frame 1, hide CSS fallback fill/border/blur so true optical glass shows cleanly */
+[data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
-[data-lg-pull]:hover::before,
-[data-lg-pull]:active::before {
-  opacity: 1;
+[data-glass-ready] [data-glass-fallback] {
+  visibility: hidden;
 }
 
-[data-lg-pull]::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.65),
-    inset 0 -1px 0 0 rgba(0, 0, 0, 0.08);
+@keyframes glass-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(4px);
+  }
 }
 
-html.dark [data-lg-pull]::before {
-  background: radial-gradient(
-    140px circle at var(--lg-px) var(--lg-py),
-    rgba(255, 255, 255, 0.28),
-    rgba(255, 255, 255, 0.06) 45%,
-    transparent 72%
-  );
+[data-glass-in] {
+  animation: glass-in var(--glass-swap-time, 0.38s) var(--glass-swap-ease, cubic-bezier(0.2, 0.8, 0.2, 1)) both;
 }
 
-html.dark [data-lg-pull]::after {
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 0 rgba(0, 0, 0, 0.35);
+@keyframes glass-letter {
+  from {
+    opacity: 0;
+    filter: blur(10px) brightness(0);
+  }
+}
+
+[data-glass-letter] {
+  display: inline-block;
+  white-space: pre;
+  animation: glass-letter var(--glass-letter-time, 0.4s) var(--glass-letter-ease, ease-out) both;
+  animation-delay: calc(var(--glass-c, 0) * 0.01s);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-lg-pull] {
-    transform: none !important;
+  [data-glass-in],
+  [data-glass-letter] {
+    animation-duration: 0.15s;
+    filter: none;
+    transform: none;
   }
 }
