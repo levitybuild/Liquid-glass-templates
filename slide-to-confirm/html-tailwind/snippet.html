@@ -1,36 +1,95 @@
-<div class="inline-flex p-5">
-  <div
-    class="group relative w-[288px] h-14 p-1 rounded-full bg-slate-900/5 dark:bg-white/10 border border-slate-900/10 dark:border-white/15 backdrop-blur-md flex items-center overflow-hidden select-none"
-    role="slider"
-    aria-label="Slide to confirm"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    aria-valuenow="0"
-    data-lg-slide-track
-  >
+<div class="flex flex-col items-center gap-5 p-5">
+  <div class="w-[320px] max-w-full">
     <div
-      data-lg-slide-fill
-      class="absolute left-1 top-1 bottom-1 w-12 rounded-full bg-gradient-to-r from-sky-500/20 to-sky-400/35 pointer-events-none"
-    ></div>
-    <div
-      data-lg-slide-neck
-      class="absolute top-3.5 h-7 rounded-full bg-white/65 pointer-events-none opacity-0"
-    ></div>
-    <span
-      data-lg-slide-label
-      class="relative z-10 w-full text-center pl-9 group-data-[confirmed=true]:pl-0 group-data-[confirmed=true]:pr-9 text-[13px] font-medium text-slate-900/60 dark:text-white/60 group-data-[confirmed=true]:text-sky-700 dark:group-data-[confirmed=true]:text-sky-300 group-data-[confirmed=true]:font-semibold pointer-events-none transition-colors"
+      role="slider"
+      tabindex="0"
+      aria-label="Slide to confirm"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      data-glass-host
+      data-glass-slide-root
+      data-label="Slide to confirm"
+      data-pending-label="Confirming"
+      data-success-label="Confirmed"
+      data-state="idle"
+      class="relative isolate block h-14 w-full cursor-grab touch-pan-y rounded-full text-[15px] font-medium whitespace-nowrap text-neutral-600 select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 aria-disabled:cursor-default dark:text-neutral-300"
     >
-      Slide to authorize
-    </span>
-    <button
-      type="button"
-      data-lg-slide-knob
-      aria-label="Drag handle"
-      class="absolute left-1 z-20 w-12 h-12 rounded-full border border-white/90 bg-white/90 dark:bg-zinc-100 text-slate-900 inline-flex items-center justify-center cursor-grab active:cursor-grabbing shadow-md"
-    >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14M13 6l6 6-6 6" />
-      </svg>
-    </button>
+      <canvas aria-hidden="true" class="pointer-events-none absolute z-30 h-0 w-0 max-w-none"></canvas>
+      <span aria-hidden="true" data-glass-slide="track" class="absolute inset-y-0 right-0 left-0">
+        <span
+          data-glass-slide="bed"
+          style="clip-path: inset(8px 0 round 999px)"
+          class="absolute inset-x-0 -inset-y-2 rounded-full bg-black/[0.06] dark:bg-white/[0.1]"
+        ></span>
+        <span data-glass-slide="done" class="absolute inset-0 rounded-full bg-[#3291FF] text-white opacity-0"></span>
+        <span data-glass-slide="status" class="absolute top-0 right-full flex h-full items-center pr-3 text-neutral-900 opacity-0 dark:text-white">
+          <span data-glass-slide="status-text"></span>
+        </span>
+      </span>
+
+      <span aria-hidden="true" data-glass-slide="label" class="absolute inset-y-0 right-0 left-14 flex items-center justify-center overflow-hidden px-2">
+        <span class="relative">
+          <span class="motion-safe:text-neutral-400 dark:motion-safe:text-neutral-500">Slide to confirm</span>
+          <span
+            data-glass-slide="band"
+            class="absolute inset-0 [transform:translateX(-75%)] text-black motion-reduce:hidden dark:text-white"
+          >
+            <span class="absolute inset-0 [transform:translateX(75%)]">Slide to confirm</span>
+          </span>
+        </span>
+      </span>
+
+      <span
+        aria-hidden="true"
+        data-glass-slide="fill"
+        style="clip-path: inset(8px 0 round 999px)"
+        class="absolute -top-1 left-1 h-16 w-12 overflow-hidden rounded-full bg-[#3291FF] text-white"
+      >
+        <span data-glass-slide="copy" class="absolute top-1 left-[52px] flex h-14 items-center justify-center overflow-hidden px-2">
+          Slide to confirm
+        </span>
+      </span>
+
+      <span
+        aria-hidden="true"
+        data-glass-slide="thumb"
+        class="absolute top-1 left-1 z-40 flex size-12 items-center justify-center text-neutral-900 transition-colors duration-150 [[data-glass-traveling]_&]:text-[color:var(--glass-slide-ink)] [&_svg]:shrink-0"
+      >
+        <span
+          data-glass-slide="disc"
+          class="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgb(0_0_0/0.14),0_3px_8px_rgb(0_0_0/0.12)] [[data-glass-moving]_&]:opacity-0"
+        ></span>
+        <span data-glass-slide="mark" class="relative flex">
+          <span data-glass-slide="glyph" class="flex">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+              <path data-glass-slide="ink" d="M9.5 5.5L16 12L9.5 18.5" />
+            </svg>
+          </span>
+        </span>
+        <span data-glass-slide="spinner" class="absolute inset-0 flex items-center justify-center opacity-0">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" data-glass-spin>
+            <path d="M21 12a9 9 0 1 1-6.22-8.56" />
+          </svg>
+        </span>
+        <span data-glass-slide="check" class="absolute inset-0 flex items-center justify-center text-[color:var(--glass-slide-ink)] opacity-0">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 12.75L10.5 18.75L19.5 5.25" />
+          </svg>
+        </span>
+      </span>
+    </div>
   </div>
+
+  <button
+    type="button"
+    data-slide-reset
+    class="flex cursor-pointer items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+  >
+    <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+      <path d="M3 3v5h5" />
+    </svg>
+    <span>Reset slider</span>
+  </button>
 </div>

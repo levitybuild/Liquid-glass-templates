@@ -1,21 +1,27 @@
-<div class="lg-slider-demo">
+<div class="lg-slider-field" data-glass-slider data-value="40" data-min="0" data-max="100" data-step="1" data-size="md">
   <div class="lg-slider-header">
-    <span>Refraction Strength</span>
-    <span class="lg-slider-value" data-lg-slider-value>64%</span>
+    <span class="lg-slider-label">Brightness</span>
+    <span class="lg-slider-value" data-slider-readout>40</span>
   </div>
-  <div
-    class="lg-slider"
-    role="slider"
-    tabindex="0"
-    aria-label="Refraction Strength"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    aria-valuenow="64"
-    data-lg-slider
-  >
-    <div class="lg-slider-track" data-lg-slider-track>
-      <div class="lg-slider-fill" data-lg-slider-fill></div>
-      <div class="lg-slider-thumb" data-lg-slider-thumb></div>
+  <div class="lg-slider-row">
+    <svg class="lg-slider-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+    <div
+      role="slider"
+      tabindex="0"
+      aria-label="Brightness"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="40"
+      data-glass-slider-track
+      class="lg-slider-track"
+    >
+      <canvas aria-hidden="true"></canvas>
     </div>
+    <svg class="lg-slider-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
   </div>
 </div>

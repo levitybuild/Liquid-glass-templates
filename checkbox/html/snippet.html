@@ -1,17 +1,35 @@
-<label class="lg-checkbox-demo">
-  <button
-    type="button"
-    role="checkbox"
-    aria-checked="true"
-    aria-label="Enable chromatic split"
-    class="lg-checkbox"
-    data-lg-checkbox
-  >
-    <span class="lg-checkbox-cap" data-lg-checkbox-cap aria-hidden="true">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path data-lg-checkbox-tick d="M5 10.5L8.4 14L15.2 6.5" />
-      </svg>
-    </span>
-  </button>
-  <span class="lg-checkbox-label">Chromatic aberration</span>
-</label>
+<div class="lg-checkbox-group">
+  <div class="lg-checkbox-row">
+    <button
+      type="button"
+      role="checkbox"
+      id="lg-cb-remember"
+      aria-checked="true"
+      data-glass-checkbox
+      data-shape="rounded"
+      data-size="md"
+      class="lg-checkbox-btn"
+      aria-label="Remember this device"
+    >
+      <canvas aria-hidden="true"></canvas>
+    </button>
+    <label for="lg-cb-remember" class="lg-checkbox-label">Remember this device</label>
+  </div>
+
+  <div class="lg-checkbox-row">
+    <button
+      type="button"
+      role="checkbox"
+      id="lg-cb-circle"
+      aria-checked="false"
+      data-glass-checkbox
+      data-shape="circle"
+      data-size="md"
+      class="lg-checkbox-btn"
+      aria-label="Circle"
+    >
+      <canvas aria-hidden="true"></canvas>
+    </button>
+    <label for="lg-cb-circle" class="lg-checkbox-label">Circle</label>
+  </div>
+</div>

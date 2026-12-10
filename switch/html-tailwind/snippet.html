@@ -1,17 +1,40 @@
-<div class="inline-flex items-center gap-3 p-5">
-  <button
-    type="button"
-    role="switch"
-    aria-checked="true"
-    aria-label="Refraction Lock"
-    data-lg-switch
-    class="relative w-[62px] h-9 p-[3px] rounded-full bg-slate-900/15 dark:bg-white/15 aria-checked:bg-emerald-500 dark:aria-checked:bg-emerald-500 inline-flex items-center cursor-pointer select-none transition-colors duration-200"
-  >
-    <span
-      data-lg-switch-knob
-      aria-hidden="true"
-      class="w-[34px] h-[30px] rounded-full bg-white border border-white/85 shadow-sm pointer-events-none"
-    ></span>
-  </button>
-  <span data-lg-switch-caption class="min-w-[28px] text-[13px] font-medium text-slate-900/70 dark:text-zinc-300">On</span>
+<div class="flex flex-col gap-5 p-5">
+  <div class="inline-flex items-center gap-3.5">
+    <button
+      type="button"
+      role="switch"
+      id="tw-switch-notif"
+      aria-checked="true"
+      data-glass-switch
+      data-size="md"
+      aria-label="Notifications"
+      class="relative shrink-0 cursor-pointer rounded-full border-0 bg-transparent p-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3291FF]"
+    >
+      <canvas aria-hidden="true" class="pointer-events-none absolute max-w-none"></canvas>
+    </button>
+    <label for="tw-switch-notif" class="flex cursor-pointer flex-col select-none">
+      <span class="text-[13px] leading-5 font-medium text-neutral-900 dark:text-white">Notifications</span>
+      <span class="text-[12px] text-neutral-500">Banners and sounds</span>
+    </label>
+  </div>
+
+  <div class="inline-flex items-center gap-3.5">
+    <button
+      type="button"
+      role="switch"
+      id="tw-switch-focus"
+      aria-checked="false"
+      data-glass-switch
+      data-size="lg"
+      data-color="#30d158"
+      aria-label="Focus mode"
+      class="relative shrink-0 cursor-pointer rounded-full border-0 bg-transparent p-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3291FF]"
+    >
+      <canvas aria-hidden="true" class="pointer-events-none absolute max-w-none"></canvas>
+    </button>
+    <label for="tw-switch-focus" class="flex cursor-pointer flex-col select-none">
+      <span class="text-[13px] leading-5 font-medium text-neutral-900 dark:text-white">Focus Mode</span>
+      <span class="text-[12px] text-neutral-500">Silence alerts while working</span>
+    </label>
+  </div>
 </div>

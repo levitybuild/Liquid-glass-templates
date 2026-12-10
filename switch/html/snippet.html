@@ -1,13 +1,40 @@
-<div class="lg-switch-demo">
-  <button
-    type="button"
-    role="switch"
-    aria-checked="true"
-    aria-label="Refraction Lock"
-    class="lg-switch"
-    data-lg-switch
-  >
-    <span class="lg-switch-knob" data-lg-switch-knob aria-hidden="true"></span>
-  </button>
-  <span class="lg-switch-caption" data-lg-switch-caption>On</span>
+<div class="lg-switch-group">
+  <div class="lg-switch-row">
+    <button
+      type="button"
+      role="switch"
+      id="lg-switch-notif"
+      aria-checked="true"
+      data-glass-switch
+      data-size="md"
+      class="lg-switch-btn"
+      aria-label="Notifications"
+    >
+      <canvas aria-hidden="true"></canvas>
+    </button>
+    <label for="lg-switch-notif" class="lg-switch-copy">
+      <span class="lg-switch-label">Notifications</span>
+      <span class="lg-switch-desc">Banners and sounds</span>
+    </label>
+  </div>
+
+  <div class="lg-switch-row">
+    <button
+      type="button"
+      role="switch"
+      id="lg-switch-focus"
+      aria-checked="false"
+      data-glass-switch
+      data-size="lg"
+      data-color="#30d158"
+      class="lg-switch-btn"
+      aria-label="Focus mode"
+    >
+      <canvas aria-hidden="true"></canvas>
+    </button>
+    <label for="lg-switch-focus" class="lg-switch-copy">
+      <span class="lg-switch-label">Focus Mode</span>
+      <span class="lg-switch-desc">Silence alerts while working</span>
+    </label>
+  </div>
 </div>

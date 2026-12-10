@@ -1,73 +1,98 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { attachGlassSlider } from './effect';
 import './effect.css';
 
 export interface GlassSliderProps {
+  value?: number;
+  defaultValue?: number;
   min?: number;
   max?: number;
-  value?: number;
+  step?: number;
   label?: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  color?: string;
   onChange?: (value: number) => void;
 }
 
-export function GlassSlider({
+export function GlassSliderControl({
+  value,
+  defaultValue = 40,
   min = 0,
   max = 100,
-  value,
-  label = 'Refraction Strength',
+  step = 1,
+  label = 'Brightness',
+  size = 'md',
+  color,
   onChange,
 }: GlassSliderProps) {
-  const [internal, setInternal] = useState(value ?? 64);
-  const current = value ?? internal;
-  const sliderRef = useRef<HTMLDivElement>(null);
+  const [inner, setInner] = useState(defaultValue);
+  const current = value !== undefined ? value : inner;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const ctrlRef = useRef<ReturnType<typeof attachGlassSlider> | null>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
 
   useEffect(() => {
-    const el = sliderRef.current;
-    if (!el) return;
-    const ctrl = attachGlassSlider(el, { min, max, value: current });
+    const track = trackRef.current;
+    const canvas = canvasRef.current;
+    if (!track || !canvas) return;
+    const ctrl = attachGlassSlider(track, canvas, {
+      value: current,
+      min,
+      max,
+      step,
+      size,
+      color,
+      onChange: (next: number) => {
+        if (value === undefined) setInner(next);
+        onChangeRef.current?.(next);
+      },
+    });
     ctrlRef.current = ctrl;
-    const handle = (e: Event) => {
-      const next = (e as CustomEvent<{ value: number }>).detail.value;
-      if (value === undefined) setInternal(next);
-      onChange?.(next);
-    };
-    el.addEventListener('lg:slider-change', handle);
     return () => {
-      el.removeEventListener('lg:slider-change', handle);
       ctrl.destroy();
+      ctrlRef.current = null;
     };
-  }, [min, max, onChange, value]);
+  }, [min, max, step, size, color]);
 
   useEffect(() => {
-    if (value !== undefined) ctrlRef.current?.setValue(value);
-  }, [value]);
+    ctrlRef.current?.setValue(current);
+  }, [current]);
 
   return (
-    <div className="w-[280px] p-5 flex flex-col gap-2.5 select-none">
-      <div className="flex justify-between text-[13px] font-medium text-slate-900/75 dark:text-zinc-300">
-        <span>{label}</span>
-        <span className="tabular-nums font-mono">{current}%</span>
+    <div className="flex w-[340px] max-w-full flex-col gap-2 p-5">
+      <div className="flex items-center justify-between px-1 text-[13px] font-medium">
+        <span className="text-neutral-900 dark:text-white">{label}</span>
+        <span className="text-neutral-500 tabular-nums">{Math.round(current)}</span>
       </div>
-      <div
-        ref={sliderRef}
-        role="slider"
-        tabIndex={0}
-        aria-label={label}
-        aria-valuemin={min}
-        aria-valuemax={max}
-        aria-valuenow={current}
-        data-lg-slider
-        className="relative h-8 flex items-center cursor-pointer outline-none"
-      >
-        <div data-lg-slider-track className="relative w-full h-1.5 rounded-full bg-slate-900/10 dark:bg-white/15">
-          <div data-lg-slider-fill className="h-full rounded-full bg-sky-600 dark:bg-sky-400" />
-          <div
-            data-lg-slider-thumb
-            className="absolute top-1/2 left-0 w-[30px] h-5 rounded-full bg-white border border-black/10 shadow-md pointer-events-none"
-          />
+      <div className="flex items-center gap-4 text-neutral-500">
+        <svg className="relative z-10 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        <div
+          ref={trackRef}
+          role="slider"
+          tabIndex={0}
+          aria-label={label}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuenow={current}
+          className="relative flex-1 cursor-grab touch-pan-y rounded-full select-none outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3291FF] active:cursor-grabbing"
+        >
+          <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute max-w-none" />
         </div>
+        <svg className="relative z-10 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
       </div>
     </div>
   );
 }
+
+export function GlassSlider() {
+  return <GlassSliderControl />;
+}
+
+export default GlassSlider;

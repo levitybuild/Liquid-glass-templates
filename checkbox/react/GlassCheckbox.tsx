@@ -1,66 +1,106 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { attachGlassCheckbox } from './effect';
 import './effect.css';
 
 export interface GlassCheckboxProps {
   checked?: boolean;
-  label?: string;
+  defaultChecked?: boolean;
   onChange?: (checked: boolean) => void;
+  label?: string;
+  description?: string;
+  color?: string;
+  shape?: 'rounded' | 'circle';
+  size?: 'sm' | 'md' | 'lg';
+  disabled?: boolean;
 }
 
-export function GlassCheckbox({
+export function GlassCheckboxControl({
   checked,
-  label = 'Chromatic aberration',
+  defaultChecked = false,
   onChange,
+  label = 'Remember this device',
+  description,
+  color,
+  shape = 'rounded',
+  size = 'md',
+  disabled = false,
 }: GlassCheckboxProps) {
-  const [internal, setInternal] = useState(checked ?? true);
-  const value = checked ?? internal;
-  const boxRef = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  const [inner, setInner] = useState(defaultChecked);
+  const isOn = checked !== undefined ? checked : inner;
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const ctrlRef = useRef<ReturnType<typeof attachGlassCheckbox> | null>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
 
   useEffect(() => {
-    const el = boxRef.current;
-    if (!el) return;
-    const ctrl = attachGlassCheckbox(el);
+    const btn = btnRef.current;
+    const canvas = canvasRef.current;
+    if (!btn || !canvas) return;
+    const ctrl = attachGlassCheckbox(btn, canvas, {
+      checked: isOn,
+      shape,
+      size,
+      color,
+      onChange: (next: boolean) => {
+        if (checked === undefined) setInner(next);
+        onChangeRef.current?.(next);
+      },
+    });
     ctrlRef.current = ctrl;
-    const handle = (e: Event) => {
-      const next = (e as CustomEvent<{ checked: boolean }>).detail.checked;
-      if (checked === undefined) setInternal(next);
-      onChange?.(next);
-    };
-    el.addEventListener('lg:checkbox-change', handle);
     return () => {
-      el.removeEventListener('lg:checkbox-change', handle);
       ctrl.destroy();
+      ctrlRef.current = null;
     };
-  }, [checked, onChange]);
+  }, [shape, size, color]);
 
   useEffect(() => {
-    if (checked !== undefined) ctrlRef.current?.setChecked(checked);
-  }, [checked]);
+    ctrlRef.current?.setChecked(isOn);
+  }, [isOn]);
 
   return (
-    <label className="inline-flex items-center gap-2.5 p-5 cursor-pointer select-none">
+    <div className="inline-flex items-start gap-3">
       <button
-        ref={boxRef}
+        ref={btnRef}
+        id={id}
         type="button"
         role="checkbox"
-        aria-checked={value}
-        aria-label={label}
-        data-lg-checkbox
-        className="group relative w-6 h-6 rounded-[7px] bg-slate-900/10 dark:bg-white/15 inline-flex items-center justify-center cursor-pointer"
+        aria-checked={isOn}
+        disabled={disabled}
+        className="relative shrink-0 cursor-pointer border-0 bg-transparent p-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3291FF] disabled:cursor-not-allowed disabled:opacity-40"
       >
-        <span
-          data-lg-checkbox-cap
-          aria-hidden="true"
-          className="w-6 h-6 rounded-[7px] border border-slate-900/20 dark:border-white/25 bg-white/75 dark:bg-white/10 group-aria-checked:bg-sky-600 dark:group-aria-checked:bg-sky-400 group-aria-checked:border-sky-600 dark:group-aria-checked:border-sky-400 text-white dark:text-zinc-950 inline-flex items-center justify-center"
-        >
-          <svg className="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <path data-lg-checkbox-tick d="M5 10.5L8.4 14L15.2 6.5" />
-          </svg>
-        </span>
+        <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute max-w-none" />
       </button>
-      <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{label}</span>
-    </label>
+      {label && (
+        <label htmlFor={id} className="flex min-h-[22px] cursor-pointer flex-col justify-center select-none">
+          <span className="text-[13px] leading-5 font-medium text-neutral-900 dark:text-white">{label}</span>
+          {description && <span className="text-[12px] text-neutral-500">{description}</span>}
+        </label>
+      )}
+    </div>
   );
 }
+
+export function GlassCheckbox() {
+  const [remember, setRemember] = useState(true);
+  const [circle, setCircle] = useState(false);
+
+  return (
+    <div className="flex flex-col gap-4.5 p-5">
+      <GlassCheckboxControl
+        label="Remember this device"
+        checked={remember}
+        onChange={setRemember}
+      />
+      <GlassCheckboxControl
+        label="Circle"
+        shape="circle"
+        checked={circle}
+        onChange={setCircle}
+      />
+    </div>
+  );
+}
+
+export default GlassCheckbox;

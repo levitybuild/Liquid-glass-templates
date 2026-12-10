@@ -1,54 +1,51 @@
-.lg-switch-demo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
+.lg-switch-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   padding: 20px;
 }
 
-.lg-switch {
-  position: relative;
-  width: 62px;
-  height: 36px;
-  padding: 3px;
-  border: none;
-  border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.14);
+.lg-switch-row {
   display: inline-flex;
   align-items: center;
+  gap: 14px;
+}
+
+.lg-switch-btn {
+  position: relative;
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  border-radius: 9999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.lg-switch-btn:focus-visible {
+  outline: 2px solid #3291ff;
+  outline-offset: 4px;
+}
+
+.lg-switch-copy {
+  display: flex;
+  flex-direction: column;
   cursor: pointer;
   user-select: none;
-  transition: background-color 220ms ease;
 }
 
-.lg-switch[aria-checked="true"] {
-  background: #10b981;
-}
-
-.lg-switch-knob {
-  width: 34px;
-  height: 30px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-  pointer-events: none;
-}
-
-.lg-switch-caption {
-  min-width: 28px;
+.lg-switch-label {
   font-size: 13px;
+  line-height: 20px;
   font-weight: 500;
-  color: rgba(15, 23, 42, 0.72);
+  color: #171717;
 }
 
-html.dark .lg-switch {
-  background: rgba(255, 255, 255, 0.16);
+html.dark .lg-switch-label {
+  color: #ffffff;
 }
 
-html.dark .lg-switch[aria-checked="true"] {
-  background: #10b981;
-}
-
-html.dark .lg-switch-caption {
-  color: rgba(244, 244, 245, 0.75);
+.lg-switch-desc {
+  font-size: 12px;
+  color: #737373;
 }

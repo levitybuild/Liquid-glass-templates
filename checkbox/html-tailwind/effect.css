@@ -1,13 +1,12 @@
-[data-lg-checkbox-cap] {
-  will-change: transform;
-  transform-origin: center;
-  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+/* Liquid Glass Checkbox Overhanging Optical Cap */
+[data-glass-checkbox] {
+  position: relative;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
-[data-lg-checkbox][data-lensing="true"] [data-lg-checkbox-cap] {
-  backdrop-filter: blur(8px) saturate(1.5);
-  -webkit-backdrop-filter: blur(8px) saturate(1.5);
-  box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+[data-glass-checkbox] canvas {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
 }

@@ -1,66 +1,40 @@
-.lg-checkbox-demo {
+.lg-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+}
+
+.lg-checkbox-row {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 20px;
+  gap: 12px;
+}
+
+.lg-checkbox-btn {
+  position: relative;
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.lg-checkbox-btn:focus-visible {
+  outline: 2px solid #3291ff;
+  outline-offset: 4px;
+}
+
+.lg-checkbox-label {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #171717;
   cursor: pointer;
   user-select: none;
 }
 
-.lg-checkbox {
-  position: relative;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: none;
-  border-radius: 7px;
-  background: rgba(15, 23, 42, 0.1);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.lg-checkbox-cap {
-  position: relative;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  border: 1px solid rgba(15, 23, 42, 0.18);
-  background: rgba(255, 255, 255, 0.72);
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.lg-checkbox[aria-checked="true"] .lg-checkbox-cap {
-  background: #0284c7;
-  border-color: #0284c7;
-}
-
-.lg-checkbox-cap svg {
-  width: 16px;
-  height: 16px;
-}
-
-.lg-checkbox-label {
-  font-size: 14px;
-  font-weight: 500;
-  color: #111827;
-}
-
-html.dark .lg-checkbox-cap {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-html.dark .lg-checkbox[aria-checked="true"] .lg-checkbox-cap {
-  background: #38bdf8;
-  border-color: #38bdf8;
-  color: #09090b;
-}
-
 html.dark .lg-checkbox-label {
-  color: #f4f4f5;
+  color: #ffffff;
 }
