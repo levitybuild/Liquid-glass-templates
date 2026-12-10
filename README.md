@@ -1,42 +1,26 @@
 # Liquid Glass Templates
 
-Standalone, copy-ready Liquid Glass UI components translated across **HTML + CSS + JS**, **HTML + Tailwind + JS**, and **React (TypeScript)**, complete with design tokens (`tokens.json`) and isolated optical/physics modules (`effect.js` / `effect.ts` + `effect.css`).
+Standalone, copy-pasteable Liquid Glass UI nodes translated from physics & WebGL2 shaders into:
+- **HTML + CSS + JS** (`html/`)
+- **HTML + Tailwind CSS + JS** (`html-tailwind/`)
+- **React + TypeScript** (`react/`)
+- **Design Tokens** (`tokens.json`)
 
-## Structure
+Every interactive effect (`effect.js` / `effect.ts` + `effect.css`) is isolated with zero UI chrome so you can attach it cleanly elsewhere.
 
-Each component lives in its own directory:
+## Components (12)
 
-```
-<component>/
-  tokens.json
-  html/
-    snippet.html
-    style.css
-    script.js
-    effect.js
-    effect.css
-  html-tailwind/
-    snippet.html
-    script.js
-    effect.js
-    effect.css
-  react/
-    <Component>.tsx
-    effect.ts
-    effect.css
-```
-
-## Components
-
-- `sweep` — Full-page pull, gather, golden-angle mip blur, ripple push & OKLab distortion wave
-- `button` — Clear/tinted glass button with pointer rubber-band pull & gel stretch
-- `action-button` — Async action pill whose arrow droplet melts into the body + optional sweep
-- `slide-to-confirm` — Tactile drag track with membrane bulge, gooey bridge & pull-to-lean
-- `tabs` — Segmented control with spring-traveling refracting glass lens
-- `switch` — Toggle switch whose glass knob swells into a clear lens in transit
-- `slider` — Range slider with velocity-stretching refracting glass thumb
-- `checkbox` — Clear glass cap over recessed box with spring stroke draw
-- `card` — Frosted glass container with cursor-tracking specular rim refraction
-- `badge` — Pill badge with specular flow highlight
-- `input` — Frosted input with gooey clear-button droplet pinch-off & validation shake
-- `toast` — Stacked frosted notifications with arrival page gather & ripple push
+| Node | Summary | Effect Module |
+| --- | --- | --- |
+| `sweep` | Pull, radial gather, ripple push & OKLab distortion wave | WebGL2 DOM snapshotter + shader field |
+| `button` | Elastic rubber-band pointer pull & specular rim light | Volume-conserving spring stretch/thin |
+| `action-button` | Async pill with metaball gooey droplet detachment | SVG `feColorMatrix` + droplet springs |
+| `slide-to-confirm` | Confirmation track with membrane bulge & flick snap | Membrane bulge + trailing neck pinch |
+| `tabs` | Segmented tabs with spring-traveling refracting lens | Spring lens position/width + transit swell |
+| `switch` | Toggle switch whose knob swells into clear glass lens | Travel spring + lens swell morph |
+| `slider` | Range slider with velocity-stretching refracting thumb | Press lens swell + pointer speed stretch |
+| `checkbox` | Clear glass cap over well with spring checkmark draw | Cap swell spring + SVG stroke draw |
+| `card` | Frosted glass plane with specular refraction & tilt | Pointer specular spot + spring 3D tilt |
+| `badge` | Clear & tinted glass pill chips with specular rim glow | Pointer flow highlight |
+| `input` | Frosted field with droplet clear pinch & empty shake | Clear droplet spring + validation shake |
+| `toast` | Stacked glass notification cards with expand spring | Stack fan-out spring + card depth |

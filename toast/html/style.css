@@ -1,0 +1,80 @@
+.lg-toast-demo {
+  width: 340px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  user-select: none;
+}
+
+.lg-toast-controls {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lg-toast-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  font-weight: 500;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.lg-toast-stack {
+  width: 100%;
+  min-height: 88px;
+}
+
+.lg-toast-card {
+  height: 64px;
+  padding: 0 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lg-toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.lg-toast-dot--ok { background: #10b981; }
+.lg-toast-dot--info { background: #0ea5e9; }
+.lg-toast-dot--warn { background: #f59e0b; }
+
+.lg-toast-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.lg-toast-sub {
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.56);
+}
+
+html.dark .lg-toast-btn,
+html.dark .lg-toast-card {
+  background: rgba(24, 24, 27, 0.75);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+html.dark .lg-toast-btn,
+html.dark .lg-toast-title {
+  color: #f4f4f5;
+}
+
+html.dark .lg-toast-sub {
+  color: rgba(244, 244, 245, 0.55);
+}

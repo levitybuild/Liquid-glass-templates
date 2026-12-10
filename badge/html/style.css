@@ -1,0 +1,62 @@
+.lg-badge-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+}
+
+.lg-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  user-select: none;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.lg-badge--clear {
+  background: rgba(255, 255, 255, 0.68);
+  color: #111827;
+}
+
+.lg-badge--ocean {
+  background: rgba(14, 165, 233, 0.14);
+  border-color: rgba(14, 165, 233, 0.35);
+  color: #0369a1;
+}
+
+.lg-badge--emerald {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #047857;
+}
+
+.lg-badge--amber {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #b45309;
+}
+
+html.dark .lg-badge--clear {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f4f4f5;
+}
+
+html.dark .lg-badge--ocean {
+  color: #7dd3fc;
+}
+
+html.dark .lg-badge--emerald {
+  color: #6ee7b7;
+}
+
+html.dark .lg-badge--amber {
+  color: #fcd34d;
+}
