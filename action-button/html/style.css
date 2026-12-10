@@ -1,0 +1,86 @@
+.lg-action-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 64px 28px 28px;
+}
+
+.lg-action-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lg-action-pill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  border: none;
+  background: #111827;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 220ms ease, padding 220ms ease;
+}
+
+.lg-action-root[data-state="success"] .lg-action-pill {
+  background: #059669;
+}
+
+.lg-action-check {
+  width: 0;
+  height: 16px;
+  opacity: 0;
+  overflow: hidden;
+  transition: width 220ms ease, opacity 220ms ease;
+}
+
+.lg-action-root[data-state="success"] .lg-action-check {
+  width: 16px;
+  opacity: 1;
+}
+
+.lg-action-droplet {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background: #111827;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: opacity 200ms ease;
+}
+
+.lg-action-spinner {
+  width: 18px;
+  height: 18px;
+  animation: lg-spin 0.8s linear infinite;
+}
+
+@keyframes lg-spin {
+  to { transform: rotate(360deg); }
+}
+
+html.dark .lg-action-pill,
+html.dark .lg-action-droplet {
+  background: #f4f4f5;
+  color: #09090b;
+}
+
+html.dark .lg-action-root[data-state="success"] .lg-action-pill {
+  background: #10b981;
+  color: #ffffff;
+}

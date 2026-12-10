@@ -1,0 +1,96 @@
+.lg-sweep-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--lg-border, rgba(120, 120, 130, 0.2));
+  background: var(--lg-card, rgba(255, 255, 255, 0.7));
+  color: var(--lg-text, #1d1d1f);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+html.dark .lg-sweep-stage {
+  background: var(--lg-card, rgba(20, 20, 24, 0.85));
+  color: var(--lg-text, #f5f5f7);
+}
+
+.lg-sweep-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.lg-sweep-tabs,
+.lg-sweep-palettes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(120, 120, 130, 0.1);
+}
+
+.lg-sweep-tabs button,
+.lg-sweep-palettes button {
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  font: 500 12px/1 inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.lg-sweep-tabs button[aria-selected='true'],
+.lg-sweep-palettes button[aria-pressed='true'] {
+  opacity: 1;
+  background: #ffffff;
+  color: #111113;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.lg-sweep-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lg-sweep-trigger {
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(120, 120, 130, 0.25);
+  background: #111113;
+  color: #ffffff;
+  font: 600 13px/1 inherit;
+  cursor: pointer;
+}
+
+html.dark .lg-sweep-trigger {
+  background: #ffffff;
+  color: #111113;
+}
+
+.lg-sweep-state {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.lg-sweep-hint {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.6;
+  text-align: center;
+}

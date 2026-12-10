@@ -1,0 +1,70 @@
+.lg-btn-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.lg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.lg-btn > span {
+  position: relative;
+  z-index: 1;
+}
+
+.lg-btn--clear {
+  background: rgba(255, 255, 255, 0.62);
+  color: #111827;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.lg-btn--tinted {
+  background: rgba(24, 200, 255, 0.16);
+  border-color: rgba(24, 200, 255, 0.38);
+  color: #0369a1;
+  box-shadow: 0 8px 24px rgba(24, 200, 255, 0.14);
+}
+
+.lg-btn--solid {
+  background: #111827;
+  border-color: #111827;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+html.dark .lg-btn--clear {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f4f4f5;
+}
+
+html.dark .lg-btn--tinted {
+  background: rgba(24, 200, 255, 0.18);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+
+html.dark .lg-btn--solid {
+  background: #f4f4f5;
+  border-color: #f4f4f5;
+  color: #09090b;
+}

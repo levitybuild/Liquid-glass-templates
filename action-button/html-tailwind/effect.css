@@ -1,0 +1,31 @@
+[data-lg-goo-wrap] {
+  filter: url(#lg-action-goo);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+[data-lg-droplet] {
+  will-change: transform;
+  transform-origin: center;
+}
+
+[data-lg-action][data-state="idle"] [data-lg-droplet] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-lg-action][data-state="pending"] [data-lg-droplet] {
+  opacity: 1;
+}
+
+[data-lg-action][data-state="success"] [data-lg-droplet] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-lg-goo-wrap] {
+    filter: none;
+  }
+}

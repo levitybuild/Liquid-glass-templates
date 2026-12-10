@@ -1,0 +1,44 @@
+<div
+  class="flex flex-col items-center gap-4 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl shadow-sm select-none"
+  data-sweep-stage
+>
+  <div class="flex flex-wrap items-center justify-center gap-3">
+    <div
+      class="inline-flex p-1 rounded-full bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/80"
+      role="tablist"
+      aria-label="Wave origin"
+    >
+      <button type="button" role="tab" data-from="top" aria-selected="true" class="px-3 py-1 text-xs font-medium rounded-full transition-colors aria-selected:bg-white dark:aria-selected:bg-zinc-700 aria-selected:text-zinc-900 dark:aria-selected:text-white aria-selected:shadow-xs text-zinc-500 dark:text-zinc-400">Top</button>
+      <button type="button" role="tab" data-from="bottom" aria-selected="false" class="px-3 py-1 text-xs font-medium rounded-full transition-colors aria-selected:bg-white dark:aria-selected:bg-zinc-700 aria-selected:text-zinc-900 dark:aria-selected:text-white aria-selected:shadow-xs text-zinc-500 dark:text-zinc-400">Bottom</button>
+      <button type="button" role="tab" data-from="left" aria-selected="false" class="px-3 py-1 text-xs font-medium rounded-full transition-colors aria-selected:bg-white dark:aria-selected:bg-zinc-700 aria-selected:text-zinc-900 dark:aria-selected:text-white aria-selected:shadow-xs text-zinc-500 dark:text-zinc-400">Left</button>
+      <button type="button" role="tab" data-from="right" aria-selected="false" class="px-3 py-1 text-xs font-medium rounded-full transition-colors aria-selected:bg-white dark:aria-selected:bg-zinc-700 aria-selected:text-zinc-900 dark:aria-selected:text-white aria-selected:shadow-xs text-zinc-500 dark:text-zinc-400">Right</button>
+      <button type="button" role="tab" data-from="center" aria-selected="false" class="px-3 py-1 text-xs font-medium rounded-full transition-colors aria-selected:bg-white dark:aria-selected:bg-zinc-700 aria-selected:text-zinc-900 dark:aria-selected:text-white aria-selected:shadow-xs text-zinc-500 dark:text-zinc-400">Center</button>
+    </div>
+
+    <div
+      class="inline-flex p-1 rounded-full bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/80"
+      role="group"
+      aria-label="Wave palette"
+    >
+      <button type="button" data-palette="kit" aria-pressed="false" class="px-2.5 py-1 text-xs font-medium rounded-full transition-colors aria-pressed:bg-white dark:aria-pressed:bg-zinc-700 aria-pressed:text-zinc-900 dark:aria-pressed:text-white text-zinc-500 dark:text-zinc-400">Kit</button>
+      <button type="button" data-palette="green" aria-pressed="false" class="px-2.5 py-1 text-xs font-medium rounded-full transition-colors aria-pressed:bg-white dark:aria-pressed:bg-zinc-700 aria-pressed:text-zinc-900 dark:aria-pressed:text-white text-zinc-500 dark:text-zinc-400">Green</button>
+      <button type="button" data-palette="ocean" aria-pressed="true" class="px-2.5 py-1 text-xs font-medium rounded-full transition-colors aria-pressed:bg-white dark:aria-pressed:bg-zinc-700 aria-pressed:text-zinc-900 dark:aria-pressed:text-white text-zinc-500 dark:text-zinc-400">Ocean</button>
+      <button type="button" data-palette="sunset" aria-pressed="false" class="px-2.5 py-1 text-xs font-medium rounded-full transition-colors aria-pressed:bg-white dark:aria-pressed:bg-zinc-700 aria-pressed:text-zinc-900 dark:aria-pressed:text-white text-zinc-500 dark:text-zinc-400">Sunset</button>
+      <button type="button" data-palette="candy" aria-pressed="false" class="px-2.5 py-1 text-xs font-medium rounded-full transition-colors aria-pressed:bg-white dark:aria-pressed:bg-zinc-700 aria-pressed:text-zinc-900 dark:aria-pressed:text-white text-zinc-500 dark:text-zinc-400">Candy</button>
+      <button type="button" data-palette="mono" aria-pressed="false" class="px-2.5 py-1 text-xs font-medium rounded-full transition-colors aria-pressed:bg-white dark:aria-pressed:bg-zinc-700 aria-pressed:text-zinc-900 dark:aria-pressed:text-white text-zinc-500 dark:text-zinc-400">Mono</button>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <button
+      type="button"
+      data-sweep-trigger
+      class="px-5 py-2.5 rounded-full text-sm font-medium bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:opacity-90 active:scale-[0.98] transition-all shadow-sm cursor-pointer"
+    >
+      Play Sweep
+    </button>
+    <span class="text-sm font-medium text-zinc-500 dark:text-zinc-400" data-sweep-state>Page one</span>
+  </div>
+
+  <p class="text-xs text-zinc-400 dark:text-zinc-500">Click anywhere around this stage for radial pull &amp; ripple push</p>
+</div>

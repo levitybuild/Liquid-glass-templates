@@ -1,0 +1,32 @@
+html[data-sweep] {
+  view-transition-name: root !important;
+}
+
+html[data-sweep] [data-sweep-unnamed] {
+  view-transition-name: none !important;
+}
+
+html[data-sweep] [data-glass-gather] {
+  view-transition-name: sweep-lean !important;
+}
+
+html[data-sweep] [data-sweep-band] {
+  view-transition-name: sweep-band !important;
+}
+
+html[data-sweep] [data-sweep-kept] {
+  view-transition-name: sweep-keep !important;
+}
+
+[data-glass-gather],
+[data-sweep-band] {
+  pointer-events: none;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-glass-gather],
+  [data-sweep-band] {
+    display: none !important;
+  }
+}
