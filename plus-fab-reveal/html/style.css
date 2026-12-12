@@ -1,0 +1,116 @@
+:root {
+  --ink-primary: #111111;
+  --accent-receive: #f97316;
+  --accent-send: #8b5cf6;
+  --accent-swap: #007aff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fab-stage {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.fab-action-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  height: 48px;
+  padding: 0 0 0 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink-primary);
+}
+
+.fab-action-btn:hover {
+  background: rgba(17, 17, 17, 0.045);
+}
+
+.fab-action-btn:active,
+.fab-action-btn.is-pressing {
+  background: rgba(17, 17, 17, 0.065);
+}
+
+.fab-action-btn:focus-visible {
+  outline: 2px solid var(--accent-swap);
+  outline-offset: 2px;
+  background: rgba(17, 17, 17, 0.04);
+}
+
+.fab-action-label {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.fab-icon-slot {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fab-row[data-action="receive"] .fab-action-icon {
+  color: var(--accent-receive);
+  --icon-tilt: -18deg;
+}
+
+.fab-row[data-action="send"] .fab-action-icon {
+  color: var(--accent-send);
+  --icon-tilt: -22deg;
+}
+
+.fab-row[data-action="swap"] .fab-action-icon {
+  color: var(--accent-swap);
+  --icon-tilt: -30deg;
+}
+
+.fab-trigger {
+  appearance: none;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink-primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.fab-trigger:hover {
+  background: #1f1f22;
+}
+
+.fab-trigger:focus-visible {
+  outline: 2px solid var(--accent-swap);
+  outline-offset: 3px;
+}
+
+.fab-plus-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
