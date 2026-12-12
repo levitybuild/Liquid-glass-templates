@@ -1,0 +1,62 @@
+<div class="on-root" data-orbital-notch-root>
+  <!-- Subtle Backdrop on Open -->
+  <div id="backdropDismiss" class="on-backdrop"></div>
+
+  <!-- Arc Visual Guide SVG -->
+  <svg id="arcRailSvg" class="on-arc-svg" aria-hidden="true">
+    <path id="arcPathGuide" fill="none" stroke="rgba(37, 99, 235, 0.22)" stroke-width="1.5" stroke-dasharray="5 5"></path>
+  </svg>
+
+  <!-- Carousel Interactive Layer -->
+  <div id="carouselGestureLayer" class="on-gesture-layer"></div>
+
+  <!-- Liquid Activation Notch -->
+  <div
+    id="liquidNotch"
+    class="liquid-notch dock-right"
+    role="button"
+    tabindex="0"
+    aria-label="Toggle Asset Carousel"
+    aria-expanded="false"
+  >
+    <div id="notchContent" class="on-notch-content">
+      <div class="notch-grip"></div>
+      <span id="notchCount" class="on-notch-count">12</span>
+    </div>
+  </div>
+
+  <!-- Expanded Asset Preview Modal -->
+  <div id="previewModal" class="preview-modal" role="dialog" aria-modal="true" aria-labelledby="modalAssetTitle">
+    <div class="on-modal-card">
+      <div class="on-modal-header">
+        <div class="on-modal-meta">
+          <span id="modalAssetTag" class="on-modal-tag">Asset #01</span>
+          <span id="modalAssetDate" class="on-modal-count">1 of 12</span>
+        </div>
+        <button id="closePreviewBtn" type="button" class="on-modal-close" aria-label="Close preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="on-modal-media">
+        <img id="modalAssetImg" src="" alt="Expanded Preview" referrerpolicy="no-referrer" />
+      </div>
+
+      <div class="on-modal-body">
+        <h4 id="modalAssetTitle" class="on-modal-title">Kinetic Twist Loop</h4>
+        <p id="modalAssetDesc" class="on-modal-desc"></p>
+        <div class="on-modal-footer-meta">
+          <span id="modalAssetAuthor">Creator</span>
+          <span class="on-modal-kind">Spatial Asset</span>
+        </div>
+      </div>
+
+      <div class="on-modal-actions">
+        <button id="modalPrevBtn" type="button" class="on-btn-prev">← Prev</button>
+        <button id="modalNextBtn" type="button" class="on-btn-next">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>

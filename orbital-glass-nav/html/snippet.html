@@ -1,0 +1,45 @@
+<div class="ogn-root" data-orbital-glass-root>
+  <!-- Subtle Backdrop on Open -->
+  <div id="ognBackdrop" class="ogn-backdrop" data-glass-skip></div>
+
+  <!-- Arc Visual Guide SVG -->
+  <svg id="ognArcSvg" class="ogn-arc-svg" aria-hidden="true">
+    <path id="ognArcPath" fill="none" stroke="rgba(50, 145, 255, 0.28)" stroke-width="1.5" stroke-dasharray="5 5"></path>
+  </svg>
+
+  <!-- Active Destination Liquid Glass HUD Card -->
+  <div id="ognHud" class="ogn-hud" data-glass-host>
+    <div class="ogn-hud-inner">
+      <div id="ognHudIcon" class="ogn-hud-icon" aria-hidden="true"></div>
+      <div class="ogn-hud-copy">
+        <div class="ogn-hud-route-row">
+          <strong id="ognHudTitle" class="ogn-hud-title">Home</strong>
+          <span id="ognHudPath" class="ogn-hud-path">/home</span>
+        </div>
+        <p id="ognHudSummary" class="ogn-hud-summary">Workspace overview &amp; pinned modules</p>
+      </div>
+      <button id="ognHudToggle" type="button" class="ogn-hud-action">
+        Open Nav
+      </button>
+    </div>
+  </div>
+
+  <!-- Carousel Interactive Layer -->
+  <div id="ognGestureLayer" class="ogn-gesture-layer"></div>
+
+  <!-- Liquid Glass Activation Notch -->
+  <div
+    id="ognNotch"
+    class="ogn-notch dock-right"
+    data-glass-host
+    role="button"
+    tabindex="0"
+    aria-label="Toggle Orbital Glass Navigation"
+    aria-expanded="false"
+  >
+    <div id="ognNotchContent" class="ogn-notch-content">
+      <div class="ogn-notch-grip"></div>
+      <span id="ognNotchCount" class="ogn-notch-count">10</span>
+    </div>
+  </div>
+</div>

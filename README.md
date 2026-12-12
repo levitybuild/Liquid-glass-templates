@@ -8,7 +8,7 @@ Standalone, copy-pasteable Liquid Glass UI nodes translated from physics & WebGL
 
 Every interactive effect (`effect.js` / `effect.ts` + `effect.css`) is isolated with zero UI chrome so you can attach it cleanly elsewhere.
 
-## Components (12)
+## Components (14)
 
 | Node | Summary | Effect Module |
 | --- | --- | --- |
@@ -24,3 +24,5 @@ Every interactive effect (`effect.js` / `effect.ts` + `effect.css`) is isolated 
 | `badge` | Clear & tinted glass pill chips with specular rim glow | Pointer flow highlight |
 | `input` | Frosted field with droplet clear pinch & empty shake | Clear droplet spring + validation shake |
 | `toast` | Stacked glass notification cards with expand spring | Stack fan-out spring + card depth |
+| `orbital-notch` | 4-edge dockable orbital asset notch with arc carousel & preview | Spring docking + quadratic arc spiral + haptics |
+| `orbital-glass-nav` | Liquid Glass icon navigation notch with WebGL2 optics & settle ripple | WebGL2 glass lenses + orbital snap `gatherPage` ripple |
