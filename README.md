@@ -27,11 +27,11 @@ Each component's `tokens.json` includes standardized `"name"` and `"meta"` (`cat
 | `input` | Frosted field with droplet clear pinch & empty shake | Clear droplet spring + validation shake |
 | `toast` | Stacked glass notification cards with expand spring | Stack fan-out spring + card depth |
 | `orbital-notch` | 4-edge dockable orbital asset notch with arc carousel & preview | Spring docking + quadratic arc spiral + haptics |
-| `orbital-glass-nav` | Liquid Glass icon navigation notch with WebGL2 optics & settle ripple | WebGL2 glass lenses + orbital snap `gatherPage` ripple |
-| `orbital-glass-flat` | Flat flush-edge liquid glass orbital icon notch with click-only micro-ripple | Flat WebGL2 optics + subtle click `gatherPage` ripple |
+| `orbital-glass-nav` | Liquid Glass icon navigation notch with WebGL2 optics & icon-contained ripple | WebGL2 glass lenses + icon-contained `gatherPage` ripple |
+| `orbital-glass-flat` | Flat flush-edge liquid glass orbital icon notch with click micro-ripple | Flat WebGL2 optics + icon-contained `gatherPageMinor` ripple |
 | `plus-fab-reveal` | Floating 48px + trigger with staggered menu reveal & frosted backdrop | Harmonic `linear()` spring curves + rapid-toggle stagger |
-| `plus-fab-glass-flat` | Flat WebGL2 liquid glass + FAB & navigation pills with SVG distortion overlay | Flat WebGL2 glass + SVG displacement + micro-ripple |
-| `plus-fab-glass-3d` | 3D bevel WebGL2 liquid glass + FAB & pills with fluid SVG distortion overlay | 3D WebGL2 optics + `scale="110"` SVG overlay + full ripple |
+| `plus-fab-glass-flat` | Flat WebGL2 liquid glass + FAB & navigation pills with SVG distortion overlay | Flat WebGL2 glass + SVG displacement + icon micro-ripple |
+| `plus-fab-glass-3d` | 3D bevel WebGL2 liquid glass + FAB & pills with fluid SVG distortion overlay | 3D WebGL2 optics + `scale="110"` SVG overlay + icon ripple |
 | `island-error-log` | Standalone Vercel-style daily error log Dynamic Island with mood face & bars | Spring shell + SVG `#goo` metaball filter |
 | `island-payments` | Standalone Dynamic Island payments tracker with weekly bars & Fast Pay | Spring shell + SVG `#goo` metaball filter |
 | `island-live-activities` | Standalone cycling Dynamic Island for music, call, message, and charging | Spring shell + SVG `#goo` metaball filter |

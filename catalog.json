@@ -433,7 +433,7 @@
     {
       "name": "orbital-glass-nav",
       "title": "Orbital Glass Navigation",
-      "description": "True WebGL2 optical liquid glass orbital navigation notch with 4-edge magnetic docking, refractive glass icon tiles, adaptive arc rail, and automatic pull & ripple-push distortion wave on icon settle.",
+      "description": "Liquid Glass icon navigation notch with 4-edge magnetic docking, arc rail, WebGL2 optical glass tiles, and icon-contained settle & click ripple without disturbing page flow.",
       "meta": {
         "category": "navigation",
         "finish": "3d-glass",
@@ -441,7 +441,7 @@
         "interactions": [
           "4-edge-dock",
           "arc-fling",
-          "settle-ripple",
+          "icon-contained-ripple",
           "click-pulse"
         ],
         "tags": [
@@ -467,7 +467,7 @@
     {
       "name": "orbital-glass-flat",
       "title": "Orbital Glass Flat",
-      "description": "True-to-design flat WebGL2 liquid glass orbital icon navigation notch without 3D dome distortion, firing a subtle micro-ripple strictly on icon click.",
+      "description": "Flat, true-to-design liquid glass orbital icon navigation with minimal bevel optics, no settle ripple, and a minor icon-contained micro-ripple strictly on click.",
       "meta": {
         "category": "navigation",
         "finish": "flat-glass",
@@ -475,7 +475,7 @@
         "interactions": [
           "4-edge-dock",
           "arc-fling",
-          "minor-click-ripple"
+          "icon-contained-micro-ripple"
         ],
         "tags": [
           "orbital",
@@ -532,7 +532,7 @@
     {
       "name": "plus-fab-glass-flat",
       "title": "Plus Button — Flat Liquid Glass Reveal",
-      "description": "Flat WebGL2 liquid glass + action button and capsule navigation items with a subtle SVG refraction frosted glass overlay, harmonic linear() spring reveal, rotated icon tilts, and micro-ripple on selection.",
+      "description": "Flat WebGL2 liquid glass + action button and capsule navigation items with a subtle SVG refraction overlay, harmonic linear() spring reveal, and icon-contained micro-ripple on selection.",
       "meta": {
         "category": "navigation",
         "finish": "flat-glass",
@@ -541,7 +541,7 @@
           "toggle",
           "spring-reveal",
           "svg-refraction-overlay",
-          "micro-ripple",
+          "icon-contained-micro-ripple",
           "keyboard-roving"
         ],
         "tags": [
@@ -569,7 +569,7 @@
     {
       "name": "plus-fab-glass-3d",
       "title": "Plus Button — 3D Liquid Glass & Refraction Overlay",
-      "description": "3D optical WebGL2 liquid glass + action button and capsule navigation items with high-bevel Snell refraction, RGB dispersion, pull elasticity, SVG displacement Liquid Glass Overlay (scale 110), and full ripple push.",
+      "description": "3D optical WebGL2 liquid glass + action button and capsule navigation items with high-bevel Snell refraction, SVG displacement overlay (scale 110), and icon-contained ripple.",
       "meta": {
         "category": "navigation",
         "finish": "3d-glass",
@@ -580,7 +580,7 @@
           "3d-bevel-refraction",
           "elastic-pull",
           "svg-refraction-overlay",
-          "ripple-push",
+          "icon-contained-ripple",
           "keyboard-roving"
         ],
         "tags": [

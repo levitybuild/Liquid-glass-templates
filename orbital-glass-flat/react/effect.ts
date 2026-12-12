@@ -769,6 +769,7 @@ uniform vec4  uWave;
 uniform float uSplit;
 uniform vec4  uKeep;
 uniform float uKeepR;
+uniform float uInside;
 
 vec4 page(vec2 p, float lod) {
   return textureLod(uPage, clamp(p / uRes, vec2(0.0), vec2(1.0)), lod);
@@ -795,7 +796,8 @@ void main() {
 
   float near = exp(-dist / (uLean.y * uSpan));
   vec2 move = d * uGather * uLean.x * near;
-  float blur = uHaze * uWave.x * uScale * near * near * smoothstep(32.0, 32.0 + 0.22 * uSpan, dist);
+  float blurStart = uInside > 0.5 ? 0.08 * uSpan : 32.0;
+  float blur = uHaze * uWave.x * uScale * near * near * smoothstep(blurStart, blurStart + 0.22 * uSpan, dist);
 
   float u = (dist - uFront) / uWidth;
   float crest = exp(-u * u);
@@ -806,12 +808,14 @@ void main() {
   move *= within;
   blur *= within;
 
-  float shown = smoothstep(0.2, 1.2, length(move) + blur);
+  float glint = uInside > 0.5 ? crest * uRing * within * 0.14 : 0.0;
+  float shown = smoothstep(uInside > 0.5 ? 0.06 : 0.2, uInside > 0.5 ? 0.55 : 1.2, length(move) + blur + glint * 2.0);
   if (uKeep.z > 0.0) {
     vec2 q = abs(px - uKeep.xy) - uKeep.zw + uKeepR;
-    shown *= smoothstep(-0.5, 0.5, length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uKeepR);
+    float sdf = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uKeepR;
+    shown *= uInside > 0.5 ? (1.0 - smoothstep(-1.0, 0.5, sdf)) : smoothstep(-0.5, 0.5, sdf);
   }
-  if (shown <= 0.0) {
+  if (shown <= 0.001) {
     outColor = vec4(0.0);
     return;
   }
@@ -819,11 +823,12 @@ void main() {
   vec2 sp = px + move;
   vec4 col = soft(sp, blur);
   float split = crest * uRing * uSplit * uScale * within;
-  if (split > 0.3) {
-    float lod = max(0.0, log2(blur * uDpr / 5.0));
+  if (split > 0.25) {
+    float lod = max(0.0, log2(max(blur, 0.5) * uDpr / 5.0));
     col.r = page(sp + dir * split, lod).r;
     col.b = page(sp - dir * split, lod).b;
   }
+  col.rgb = clamp(col.rgb + vec3(0.92, 0.97, 1.0) * glint, 0.0, 1.0);
   outColor = vec4(col.rgb * shown, shown);
 }`;
 
@@ -860,7 +865,7 @@ function getGatherField() {
   gl.uniform1i(gl.getUniformLocation(prog, "uPage"), 0);
 
   const at = {};
-  for (const n of ["uRes","uDpr","uO","uSpan","uReach","uScale","uGather","uHaze","uFront","uWidth","uRing","uLean","uWave","uSplit","uKeep","uKeepR"]) {
+  for (const n of ["uRes","uDpr","uO","uSpan","uReach","uScale","uGather","uHaze","uFront","uWidth","uRing","uLean","uWave","uSplit","uKeep","uKeepR","uInside"]) {
     at[n] = gl.getUniformLocation(prog, n);
   }
   canvas.setAttribute("aria-hidden", "true");
@@ -870,6 +875,120 @@ function getGatherField() {
   return gatherField;
 }
 
+
+function snapshotHostLocal(ctx, el, w, h, dpr, onStale) {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const elStyle = getComputedStyle(el);
+  const rawR = parseFloat(elStyle.borderTopLeftRadius) || 0;
+  const radius = elStyle.borderTopLeftRadius.endsWith("%")
+    ? (Math.min(w, h) * rawR) / 100
+    : Math.min(w / 2, h / 2, rawR);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(0, 0, w, h, radius);
+  ctx.clip();
+
+  ctx.fillStyle = surfaceColorOf(el.parentElement || document.body);
+  ctx.fillRect(0, 0, w, h);
+
+  let paintedGlass = false;
+  for (const ch of el.children) {
+    if (
+      ch instanceof HTMLCanvasElement &&
+      !ch.hasAttribute("data-glass-gather") &&
+      ch.width &&
+      ch.height &&
+      isClean(ch)
+    ) {
+      const lx = parseFloat(ch.style.left) || 0;
+      const ly = parseFloat(ch.style.top) || 0;
+      const lw = parseFloat(ch.style.width) || ch.offsetWidth || w;
+      const lh = parseFloat(ch.style.height) || ch.offsetHeight || h;
+      ctx.drawImage(ch, lx, ly, lw, lh);
+      paintedGlass = true;
+    }
+  }
+  if (!paintedGlass && isVisibleColor(elStyle.backgroundColor)) {
+    ctx.fillStyle = elStyle.backgroundColor;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  const er = el.getBoundingClientRect();
+  const ecx = er.left + er.width / 2;
+  const ecy = er.top + er.height / 2;
+  let inv = null;
+  if (elStyle.transform && elStyle.transform !== "none") {
+    try {
+      const m = new DOMMatrix(elStyle.transform);
+      inv = new DOMMatrix([m.a, m.b, m.c, m.d, 0, 0]).inverse();
+    } catch {}
+  }
+  const toLocal = (rect) => {
+    const rcx = rect.left + rect.width / 2 - ecx;
+    const rcy = rect.top + rect.height / 2 - ecy;
+    if (!inv) return { cx: w / 2 + rcx, cy: h / 2 + rcy };
+    return {
+      cx: w / 2 + inv.a * rcx + inv.c * rcy,
+      cy: h / 2 + inv.b * rcx + inv.d * rcy,
+    };
+  };
+
+  const walkLocal = (node) => {
+    if (
+      node instanceof HTMLCanvasElement ||
+      (node instanceof Element && node.hasAttribute("data-glass-gather"))
+    ) {
+      return;
+    }
+    if (node instanceof SVGSVGElement) {
+      const st = getComputedStyle(node);
+      if (st.display === "none" || st.visibility === "hidden") return;
+      const nr = node.getBoundingClientRect();
+      const { cx, cy } = toLocal(nr);
+      const sw = parseFloat(st.width) || node.width?.baseVal?.value || nr.width || 24;
+      const sh = parseFloat(st.height) || node.height?.baseVal?.value || nr.height || 24;
+      drawSvg(
+        ctx,
+        node,
+        st.color,
+        { x: cx - sw / 2, y: cy - sh / 2, w: sw, h: sh },
+        onStale,
+        document.documentElement.className,
+      );
+      return;
+    }
+    if (node.nodeType === Node.TEXT_NODE) {
+      const txt = (node.textContent || "").replace(/\s+/g, " ").trim();
+      const parent = node.parentElement;
+      if (!txt || !parent) return;
+      const st = getComputedStyle(parent);
+      if (st.display === "none" || st.visibility === "hidden") return;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const mr = range.getBoundingClientRect();
+      if (mr.width < 0.5) return;
+      const { cx, cy } = toLocal(mr);
+      ctx.font = `${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
+      if ("letterSpacing" in ctx) {
+        ctx.letterSpacing = st.letterSpacing === "normal" ? "0px" : st.letterSpacing;
+      }
+      ctx.fillStyle = st.color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(txt, cx, cy);
+      return;
+    }
+    if (node instanceof Element) {
+      for (const child of node.childNodes) walkLocal(child);
+    }
+  };
+  for (const child of el.childNodes) walkLocal(child);
+  ctx.restore();
+  return radius;
+}
+
 export function gatherPageMinor(point, options = {}) {
   if (typeof window === "undefined") return null;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
@@ -877,21 +996,65 @@ export function gatherPageMinor(point, options = {}) {
   if (!f) return null;
 
   const { canvas, gl, at, picture, ctx } = f;
-  const hostContainer = options.container || null;
+  const insideHost = options.hostEl && options.hostEl.isConnected ? options.hostEl : null;
+  const hostContainer = insideHost ? null : (options.container || null);
   const containerRect = hostContainer ? hostContainer.getBoundingClientRect() : null;
   const boundsLeft = containerRect ? containerRect.left : 0;
   const boundsTop = containerRect ? containerRect.top : 0;
   const boundsRight = containerRect ? containerRect.right : window.innerWidth;
   const boundsBottom = containerRect ? containerRect.bottom : window.innerHeight;
 
-  const span = Math.max(96, options.span || GATHER_MINOR.span);
-  const reach = span * GATHER_MINOR.reach;
-  const left = Math.max(Math.floor(boundsLeft), Math.floor(point.x - reach));
-  const top = Math.max(Math.floor(boundsTop), Math.floor(point.y - reach));
-  const right = Math.min(Math.ceil(boundsRight), Math.ceil(point.x + reach));
-  const bottom = Math.min(Math.ceil(boundsBottom), Math.ceil(point.y + reach));
-  const w = right - left;
-  const h = bottom - top;
+  let w = 0;
+  let h = 0;
+  let left = 0;
+  let top = 0;
+  let right = 0;
+  let bottom = 0;
+  let originX = 0;
+  let originY = 0;
+  let span = 0;
+  let reach = 0;
+  let hostRadius = 0;
+
+  if (insideHost) {
+    w = Math.max(8, Math.round(insideHost.offsetWidth || insideHost.getBoundingClientRect().width));
+    h = Math.max(8, Math.round(insideHost.offsetHeight || insideHost.getBoundingClientRect().height));
+    const maxDim = Math.max(w, h);
+    span = Math.max(36, options.span || maxDim * 0.8);
+    reach = maxDim * 0.72;
+    const hr = insideHost.getBoundingClientRect();
+    let lx = w / 2;
+    let ly = h / 2;
+    if (point && hr.width > 1 && hr.height > 1) {
+      const hs = getComputedStyle(insideHost);
+      const rcx = point.x - (hr.left + hr.width / 2);
+      const rcy = point.y - (hr.top + hr.height / 2);
+      if (hs.transform && hs.transform !== "none") {
+        try {
+          const m = new DOMMatrix(hs.transform);
+          const inv = new DOMMatrix([m.a, m.b, m.c, m.d, 0, 0]).inverse();
+          lx = w / 2 + inv.a * rcx + inv.c * rcy;
+          ly = h / 2 + inv.b * rcx + inv.d * rcy;
+        } catch {}
+      } else {
+        lx = w / 2 + rcx;
+        ly = h / 2 + rcy;
+      }
+    }
+    originX = Math.max(6, Math.min(w - 6, lx));
+    originY = Math.max(6, Math.min(h - 6, ly));
+  } else {
+    span = Math.max(96, options.span || GATHER_MINOR.span);
+    reach = span * GATHER_MINOR.reach;
+    left = Math.max(Math.floor(boundsLeft), Math.floor(point.x - reach));
+    top = Math.max(Math.floor(boundsTop), Math.floor(point.y - reach));
+    right = Math.min(Math.ceil(boundsRight), Math.ceil(point.x + reach));
+    bottom = Math.min(Math.ceil(boundsBottom), Math.ceil(point.y + reach));
+    w = right - left;
+    h = bottom - top;
+    originX = point.x - left;
+    originY = point.y - top;
+  }
   if (w < 8 || h < 8) return null;
 
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -903,15 +1066,19 @@ export function gatherPageMinor(point, options = {}) {
   let stale = false;
   const take = () => {
     stale = false;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = surfaceColorOf(domRoot);
-    ctx.fillRect(0, 0, w, h);
-    drawDom(ctx, domRoot, {
-      origin: { left, top },
-      region: { left, top, right, bottom },
-      skip,
-      onStale: () => { stale = true; },
-    });
+    if (insideHost) {
+      hostRadius = snapshotHostLocal(ctx, insideHost, w, h, dpr, () => { stale = true; });
+    } else {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = surfaceColorOf(domRoot);
+      ctx.fillRect(0, 0, w, h);
+      drawDom(ctx, domRoot, {
+        origin: { left, top },
+        region: { left, top, right, bottom },
+        skip,
+        onStale: () => { stale = true; },
+      });
+    }
     gl.bindTexture(gl.TEXTURE_2D, f.tex);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, picture);
     gl.generateMipmap(gl.TEXTURE_2D);
@@ -921,14 +1088,27 @@ export function gatherPageMinor(point, options = {}) {
   picture.height = Math.round(h * dpr);
   canvas.width = picture.width;
   canvas.height = picture.height;
-  canvas.style.position = hostContainer ? "absolute" : "fixed";
-  canvas.style.zIndex = hostContainer ? "45" : "9990";
-  canvas.style.pointerEvents = "none";
-  canvas.style.margin = "0";
-  canvas.style.left = (hostContainer ? left - boundsLeft : left) + "px";
-  canvas.style.top = (hostContainer ? top - boundsTop : top) + "px";
-  canvas.style.width = w + "px";
-  canvas.style.height = h + "px";
+  if (insideHost) {
+    canvas.style.position = "absolute";
+    canvas.style.zIndex = "20";
+    canvas.style.pointerEvents = "none";
+    canvas.style.margin = "0";
+    canvas.style.left = "0px";
+    canvas.style.top = "0px";
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.borderRadius = "inherit";
+  } else {
+    canvas.style.position = hostContainer ? "absolute" : "fixed";
+    canvas.style.zIndex = hostContainer ? "45" : "9990";
+    canvas.style.pointerEvents = "none";
+    canvas.style.margin = "0";
+    canvas.style.left = (hostContainer ? left - boundsLeft : left) + "px";
+    canvas.style.top = (hostContainer ? top - boundsTop : top) + "px";
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    canvas.style.borderRadius = "";
+  }
 
   gl.viewport(0, 0, canvas.width, canvas.height);
   gl.activeTexture(gl.TEXTURE0);
@@ -948,11 +1128,11 @@ export function gatherPageMinor(point, options = {}) {
   }
   take();
 
-  const scale = clamp(span / 420, 0.25, 0.85);
+  const scale = insideHost ? 0.34 : clamp(span / 420, 0.25, 0.85);
   const width = (0.5 * reach) / Math.sqrt(GATHER_MINOR.tight);
   gl.uniform2f(at.uRes, w, h);
   gl.uniform1f(at.uDpr, dpr);
-  gl.uniform2f(at.uO, point.x - left, point.y - top);
+  gl.uniform2f(at.uO, originX, originY);
   gl.uniform1f(at.uSpan, span);
   gl.uniform1f(at.uReach, reach);
   gl.uniform1f(at.uScale, scale);
@@ -960,9 +1140,15 @@ export function gatherPageMinor(point, options = {}) {
   gl.uniform2f(at.uLean, GATHER_MINOR.pull, GATHER_MINOR.falloff);
   gl.uniform4f(at.uWave, GATHER_MINOR.haze, GATHER_MINOR.crest, GATHER_MINOR.trough, GATHER_MINOR.wake);
   gl.uniform1f(at.uSplit, GATHER_MINOR.split);
+  gl.uniform1f(at.uInside, insideHost ? 1 : 0);
 
   const keepR = options.keep ? parseFloat(getComputedStyle(options.keep).borderTopLeftRadius) || 0 : 0;
   const updateKeep = () => {
+    if (insideHost) {
+      gl.uniform4f(at.uKeep, w / 2, h / 2, w / 2, h / 2);
+      gl.uniform1f(at.uKeepR, Math.min(w / 2, h / 2, hostRadius));
+      return;
+    }
     if (!options.keep || !options.keep.isConnected) return;
     const kr = options.keep.getBoundingClientRect();
     gl.uniform4f(at.uKeep, kr.left + kr.width / 2 - left, kr.top + kr.height / 2 - top, kr.width / 2, kr.height / 2);
@@ -1020,7 +1206,7 @@ export function gatherPageMinor(point, options = {}) {
     rafId = requestAnimationFrame(tick);
   };
 
-  (hostContainer || document.body).appendChild(canvas);
+  (insideHost || hostContainer || document.body).appendChild(canvas);
   rafId = requestAnimationFrame(tick);
   return end;
 }
@@ -1287,13 +1473,8 @@ export function attachOrbitalGlassFlat({
     gatherPageMinor(
       { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 },
       {
-        container,
-        keep: el,
-        span: 155,
-        skip: (node) =>
-          node === el ||
-          node.hasAttribute("data-glass-skip") ||
-          node.classList.contains("ogf-backdrop"),
+        hostEl: el,
+        span: Math.max(el.offsetWidth || 78, el.offsetHeight || 78) * 0.72,
       },
     );
   }
