@@ -1,0 +1,144 @@
+<div class="metal-stage" data-metal-stage>
+  <!-- Stage Camera Wrapper -->
+  <div class="metal-camera" id="metal-camera">
+    <!-- Controls Row: Mode Picker + Send Ring -->
+    <div class="metal-row metal-row-controls" data-scene="0">
+      <div class="metal-backdrop-plate" aria-hidden="true"></div>
+      
+      <!-- Mode Picker Combobox -->
+      <div class="metal-picker-container" id="metal-mode-picker">
+        <button
+          type="button"
+          class="metal-button text-[14px] leading-[20px] font-normal"
+          role="combobox"
+          aria-label="Mode: Auto"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="metal-mode-listbox"
+          data-metal-finish="outline"
+        >
+          <span class="metal-surface metal-outline" style="--pad: 1px;">
+            <canvas aria-hidden="true"></canvas>
+            <span class="metal-static" aria-hidden="true"></span>
+            <span class="metal-ink">
+              <span class="metal-picker-label">Auto</span>
+              <svg aria-hidden="true" class="metal-picker-chevron" viewBox="0 0 10 10">
+                <path d="m1.4 3.25 3.6 3.5 3.6-3.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span class="metal-sheen" aria-hidden="true"></span>
+          </span>
+        </button>
+
+        <div
+          id="metal-mode-listbox"
+          role="listbox"
+          aria-label="Mode"
+          class="metal-mode-dropdown hidden"
+        >
+          <div role="option" aria-selected="true" data-index="0" class="metal-mode-option is-active">
+            <span>Auto</span>
+            <svg viewBox="0 0 12 12" class="metal-check-icon" aria-hidden="true">
+              <path d="m1.7 6.2 2.9 2.9 5.8-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div role="option" aria-selected="false" data-index="1" class="metal-mode-option">
+            <span>Fast</span>
+          </div>
+          <div role="option" aria-selected="false" data-index="2" class="metal-mode-option">
+            <span>Deep</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Send Ring Button -->
+      <button
+        type="button"
+        class="metal-button relative"
+        aria-label="Send"
+        data-metal-finish="ring"
+      >
+        <span class="metal-surface metal-ring" style="--pad: 20px;">
+          <canvas aria-hidden="true"></canvas>
+          <span class="metal-static" aria-hidden="true"></span>
+          <span class="metal-ink">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 13.65V2.35M2.4 7.95 8 2.35l5.6 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="metal-sheen" aria-hidden="true"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Live Mode Badge -->
+    <div class="metal-row metal-row-badge" data-scene="1">
+      <button
+        type="button"
+        class="metal-button h-[41px] gap-[12px] text-[20px] tracking-[-0.01em] text-[#99999b]"
+        aria-label="Live mode, New"
+        data-metal-finish="badge"
+      >
+        <span class="metal-lead">Live mode</span>
+        <span class="metal-surface metal-badge" style="--pad: 19px;">
+          <canvas aria-hidden="true"></canvas>
+          <span class="metal-static" aria-hidden="true"></span>
+          <span class="metal-ink">New</span>
+          <span class="metal-sheen" aria-hidden="true"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Typography: Plan Pro -->
+    <div class="metal-row metal-row-text" data-scene="2">
+      <button
+        type="button"
+        class="metal-button gap-[8px] text-[29px] leading-[36px] font-[510] tracking-[-0.013em] text-[#646465]"
+        aria-label="Plan Pro"
+        data-metal-finish="text"
+      >
+        <span class="metal-lead">Plan</span>
+        <span class="metal-surface metal-text" style="--pad: 0px;">
+          <canvas aria-hidden="true"></canvas>
+          <span class="metal-static" aria-hidden="true"></span>
+          <span class="metal-ink">
+            Pro
+            <span class="metal-baseline"></span>
+          </span>
+          <span class="metal-sheen" aria-hidden="true" data-letters="Pro"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Virtual Cursor for Cinematic Demo -->
+    <svg
+      id="metal-virtual-cursor"
+      aria-hidden="true"
+      viewBox="0 0 66 102"
+      class="metal-virtual-cursor hidden"
+    >
+      <defs>
+        <linearGradient id="pointer-shine-html" x1="10%" y1="0" x2="50%" y2="88%">
+          <stop stop-color="white"></stop>
+          <stop offset=".54" stop-color="#949ab0"></stop>
+          <stop offset=".9" stop-color="#111116"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M4 8v70l16-15 14 33 16-7-14-32h22Z" fill="url(#pointer-shine-html)" stroke="white" stroke-width="6.5"></path>
+    </svg>
+  </div>
+
+  <!-- Demo Play / Stop Button -->
+  <button
+    type="button"
+    id="metal-demo-button"
+    class="metal-demo-trigger"
+    aria-label="Play demo"
+  >
+    <svg aria-hidden="true" class="metal-demo-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+      <path class="metal-play-shape" d="M2 1.9a.92.92 0 0 1 1.38-.81l7.02 4.1a.94.94 0 0 1 0 1.62l-7.02 4.1A.92.92 0 0 1 2 10.1Z"></path>
+      <rect class="metal-stop-shape hidden" x="1.5" y="1.5" width="9" height="9" rx="2"></rect>
+    </svg>
+    <span class="metal-demo-label">Play demo</span>
+  </button>
+</div>

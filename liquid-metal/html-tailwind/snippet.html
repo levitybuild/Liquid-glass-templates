@@ -1,0 +1,144 @@
+<div class="metal-stage relative w-full h-full min-h-[520px] flex items-center justify-center overflow-hidden bg-[#0e0e0f] text-[#eeeef1] select-none font-sans" data-metal-stage>
+  <!-- Stage Camera Wrapper -->
+  <div class="metal-camera relative w-0 h-0 origin-center" id="metal-camera">
+    <!-- Controls Row: Mode Picker + Send Ring -->
+    <div class="metal-row metal-row-controls absolute -translate-1/2 flex items-center whitespace-nowrap z-10 gap-[14px]" data-scene="0">
+      <div class="metal-backdrop-plate absolute -inset-[19px] rounded-[23px] bg-[#181818] pointer-events-none transition-all duration-200 ease-out" aria-hidden="true"></div>
+      
+      <!-- Mode Picker Combobox -->
+      <div class="metal-picker-container relative z-20 flex" id="metal-mode-picker">
+        <button
+          type="button"
+          class="metal-button text-[14px] leading-[20px] font-normal cursor-pointer rounded-full"
+          role="combobox"
+          aria-label="Mode: Auto"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="metal-mode-listbox"
+          data-metal-finish="outline"
+        >
+          <span class="metal-surface metal-outline relative inline-grid place-items-center rounded-full" style="--pad: 1px;">
+            <canvas aria-hidden="true" class="absolute pointer-events-none"></canvas>
+            <span class="metal-static absolute inset-0 rounded-inherit pointer-events-none" aria-hidden="true"></span>
+            <span class="metal-ink relative inline-flex items-center">
+              <span class="metal-picker-label">Auto</span>
+              <svg aria-hidden="true" class="metal-picker-chevron ml-[9.5px] mt-px size-[10px] text-[#969699] transition-transform duration-150" viewBox="0 0 10 10">
+                <path d="m1.4 3.25 3.6 3.5 3.6-3.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span class="metal-sheen absolute inset-0 rounded-inherit pointer-events-none opacity-0" aria-hidden="true"></span>
+          </span>
+        </button>
+
+        <div
+          id="metal-mode-listbox"
+          role="listbox"
+          aria-label="Mode"
+          class="metal-mode-dropdown hidden absolute top-[48px] left-0 w-full rounded-[13px] bg-[#232324] p-[3px] text-[11.5px] text-[#eeeef1] shadow-[0_6px_16px_#0007,inset_0_0_0_0.7px_#ffffff16] flex flex-col gap-px z-50"
+        >
+          <div role="option" aria-selected="true" data-index="0" class="metal-mode-option is-active flex h-[20px] cursor-pointer items-center justify-between rounded-[10px] px-[10px] bg-white/10">
+            <span>Auto</span>
+            <svg viewBox="0 0 12 12" class="metal-check-icon size-[10px]" aria-hidden="true">
+              <path d="m1.7 6.2 2.9 2.9 5.8-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div role="option" aria-selected="false" data-index="1" class="metal-mode-option flex h-[20px] cursor-pointer items-center justify-between rounded-[10px] px-[10px] hover:bg-white/10">
+            <span>Fast</span>
+          </div>
+          <div role="option" aria-selected="false" data-index="2" class="metal-mode-option flex h-[20px] cursor-pointer items-center justify-between rounded-[10px] px-[10px] hover:bg-white/10">
+            <span>Deep</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Send Ring Button -->
+      <button
+        type="button"
+        class="metal-button relative cursor-pointer rounded-full"
+        aria-label="Send"
+        data-metal-finish="ring"
+      >
+        <span class="metal-surface metal-ring relative inline-grid place-items-center rounded-full" style="--pad: 20px;">
+          <canvas aria-hidden="true" class="absolute pointer-events-none"></canvas>
+          <span class="metal-static absolute inset-0 rounded-inherit pointer-events-none" aria-hidden="true"></span>
+          <span class="metal-ink relative inline-flex items-center">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 13.65V2.35M2.4 7.95 8 2.35l5.6 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="metal-sheen absolute inset-0 rounded-inherit pointer-events-none opacity-0" aria-hidden="true"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Live Mode Badge -->
+    <div class="metal-row metal-row-badge absolute -translate-1/2 flex items-center whitespace-nowrap" data-scene="1">
+      <button
+        type="button"
+        class="metal-button h-[41px] gap-[12px] text-[20px] tracking-[-0.01em] text-[#99999b] cursor-pointer rounded-full"
+        aria-label="Live mode, New"
+        data-metal-finish="badge"
+      >
+        <span class="metal-lead pointer-events-none">Live mode</span>
+        <span class="metal-surface metal-badge relative inline-grid place-items-center rounded-full" style="--pad: 19px;">
+          <canvas aria-hidden="true" class="absolute pointer-events-none"></canvas>
+          <span class="metal-static absolute inset-0 rounded-inherit pointer-events-none" aria-hidden="true"></span>
+          <span class="metal-ink relative inline-flex items-center">New</span>
+          <span class="metal-sheen absolute inset-0 rounded-inherit pointer-events-none opacity-0" aria-hidden="true"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Typography: Plan Pro -->
+    <div class="metal-row metal-row-text absolute -translate-1/2 flex items-center whitespace-nowrap" data-scene="2">
+      <button
+        type="button"
+        class="metal-button gap-[8px] text-[29px] leading-[36px] font-[510] tracking-[-0.013em] text-[#646465] cursor-pointer rounded-full"
+        aria-label="Plan Pro"
+        data-metal-finish="text"
+      >
+        <span class="metal-lead pointer-events-none">Plan</span>
+        <span class="metal-surface metal-text relative inline-grid place-items-center rounded-full" style="--pad: 0px;">
+          <canvas aria-hidden="true" class="absolute pointer-events-none"></canvas>
+          <span class="metal-static absolute inset-0 rounded-inherit pointer-events-none" aria-hidden="true"></span>
+          <span class="metal-ink relative inline-flex items-center">
+            Pro
+            <span class="metal-baseline inline-block"></span>
+          </span>
+          <span class="metal-sheen absolute inset-0 rounded-inherit pointer-events-none opacity-0" aria-hidden="true" data-letters="Pro"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Virtual Cursor for Cinematic Demo -->
+    <svg
+      id="metal-virtual-cursor"
+      aria-hidden="true"
+      viewBox="0 0 66 102"
+      class="metal-virtual-cursor hidden absolute top-0 left-0 z-40 w-[9.65px] h-[14.9px] overflow-visible pointer-events-none drop-shadow-[0_0.4px_0.6px_#0009]"
+    >
+      <defs>
+        <linearGradient id="pointer-shine-tw" x1="10%" y1="0" x2="50%" y2="88%">
+          <stop stop-color="white"></stop>
+          <stop offset=".54" stop-color="#949ab0"></stop>
+          <stop offset=".9" stop-color="#111116"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M4 8v70l16-15 14 33 16-7-14-32h22Z" fill="url(#pointer-shine-tw)" stroke="white" stroke-width="6.5"></path>
+    </svg>
+  </div>
+
+  <!-- Demo Play / Stop Button -->
+  <button
+    type="button"
+    id="metal-demo-button"
+    class="metal-demo-trigger absolute bottom-[max(24px,env(safe-area-inset-bottom,24px))] inline-flex h-11 items-center gap-2.5 rounded-lg px-4 text-[13px] font-medium text-[#babac3] bg-transparent border-0 cursor-pointer opacity-70 hover:opacity-100 active:scale-95 transition-opacity z-30"
+    aria-label="Play demo"
+  >
+    <svg aria-hidden="true" class="metal-demo-icon size-3" viewBox="0 0 12 12" fill="currentColor">
+      <path class="metal-play-shape" d="M2 1.9a.92.92 0 0 1 1.38-.81l7.02 4.1a.94.94 0 0 1 0 1.62l-7.02 4.1A.92.92 0 0 1 2 10.1Z"></path>
+      <rect class="metal-stop-shape hidden" x="1.5" y="1.5" width="9" height="9" rx="2"></rect>
+    </svg>
+    <span class="metal-demo-label">Play demo</span>
+  </button>
+</div>

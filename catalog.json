@@ -2,7 +2,7 @@
   "$schema": "https://liquidglass.onemorethink.dev/catalog.schema.json",
   "name": "liquid-glass-templates-catalog",
   "version": "1.2.0",
-  "count": 28,
+  "count": 29,
   "categories": [
     "effect",
     "controls",
@@ -16,7 +16,8 @@
     "flat-glass",
     "frosted-glass",
     "solid-modern",
-    "dynamic-island"
+    "dynamic-island",
+    "liquid-metal"
   ],
   "nodes": [
     {
@@ -925,6 +926,41 @@
         ]
       },
       "tokensPath": "island-ride/tokens.json",
+      "stacks": [
+        "react",
+        "html",
+        "html-tailwind"
+      ]
+    },
+    {
+      "name": "liquid-metal",
+      "title": "Liquid Metal Shader Buttons",
+      "description": "WebGL liquid chrome shader surfaces with analytic SDF magnetic stretch, specular studio reflection, chromatic dispersion, real-time cursor light tracking, combobox mode selection, and tactile press damping.",
+      "meta": {
+        "category": "controls",
+        "finish": "liquid-metal",
+        "engine": "webgl + spring",
+        "interactions": [
+          "hover",
+          "press",
+          "magnetic-stretch",
+          "specular-tracking",
+          "combobox-select",
+          "cinematic-demo"
+        ],
+        "tags": [
+          "liquid-metal",
+          "chrome",
+          "shader",
+          "webgl",
+          "magnetic-stretch",
+          "specular",
+          "dispersion",
+          "metallic",
+          "mercury"
+        ]
+      },
+      "tokensPath": "liquid-metal/tokens.json",
       "stacks": [
         "react",
         "html",

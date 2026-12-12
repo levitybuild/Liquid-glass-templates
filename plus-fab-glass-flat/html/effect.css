@@ -156,14 +156,6 @@ html.dark .fab-backdrop.liquid-glass-overlay::before {
 
 .fab-action-btn {
   transform-origin: calc(100% - 24px) center;
-  transform: scale(1);
-  will-change: transform;
-  transition: transform 130ms var(--ease-out-smooth);
-}
-
-.fab-action-btn:active,
-.fab-action-btn.is-pressing {
-  transform: scale(0.96);
 }
 
 .fab-action-icon {
@@ -181,13 +173,7 @@ html.dark .fab-backdrop.liquid-glass-overlay::before {
 }
 
 .fab-trigger {
-  transform: scale(1);
-  will-change: transform;
-  transition: transform 180ms var(--ease-out-smooth);
-}
-
-.fab-trigger:active {
-  transform: scale(0.92);
+  transform: none;
 }
 
 .fab-plus-icon {

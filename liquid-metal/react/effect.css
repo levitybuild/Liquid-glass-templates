@@ -1,0 +1,170 @@
+.metal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  cursor: pointer;
+  border-radius: 99px;
+  white-space: nowrap;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.metal-button:focus-visible {
+  outline: 1px solid #aecbff;
+  outline-offset: 4px;
+}
+
+.metal-surface {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  pointer-events: none;
+  border-radius: inherit;
+  isolation: isolate;
+}
+
+.metal-surface canvas {
+  position: absolute;
+  inset: calc(-1 * var(--pad));
+  width: calc(100% + 2 * var(--pad));
+  height: calc(100% + 2 * var(--pad));
+  max-width: none;
+}
+
+.metal-ink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.metal-ring {
+  width: 48px;
+  height: 48px;
+  color: #f7f7f8;
+}
+
+.metal-outline {
+  width: 84px;
+  height: 43px;
+  color: #d4d4d7;
+}
+
+.metal-outline .metal-ink {
+  translate: -0.35px 0.55px;
+}
+
+.metal-badge {
+  width: 45px;
+  height: 25px;
+  color: #28282b;
+  font-size: 12.25px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.metal-badge .metal-ink {
+  translate: 0 0.5px;
+}
+
+.metal-button:has(.metal-text) {
+  align-items: baseline;
+}
+
+.metal-text {
+  font-size: 1.017em;
+}
+
+.metal-baseline {
+  display: inline-block;
+}
+
+.metal-ring::before,
+.metal-badge::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 24px rgba(120, 160, 255, 0.15);
+  opacity: 0.48;
+  transition: opacity 150ms;
+}
+
+@media (hover: hover) {
+  .metal-button:hover .metal-surface::before {
+    opacity: 1;
+  }
+}
+
+/* These layers are also the complete non-WebGL version of the material. */
+.metal-static,
+.metal-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.metal-sheen {
+  background: linear-gradient(170deg, #fff0 15%, #e2edff 45%, #fff0 60%);
+}
+
+.metal-ring .metal-static {
+  box-shadow: 6px -9px 13px -8px #7a98ff6b;
+  background: conic-gradient(from 5deg, #dee4fa, #777f99 13%, #fbf7f5 22%, #524962 23%,
+    #c8dcff 24%, #393b50 25%, #e9e9ef 41%, #efffff 45%, #a5dbfa 47%, #db8698 48%,
+    #757a8e 50%, #cfdaef 63%, #545676 77%, #ffeec5 82%, #a3d9ff 83%, #ecddd8 84%, #fff 92%, #dee4fa);
+}
+
+.metal-outline .metal-static {
+  background: conic-gradient(from 5deg, #313131, #28282a 15%, #5e5c6a 23%, #413e4a 29%, #29292b 42%, #232323, #313131);
+}
+
+.metal-ring .metal-static::after,
+.metal-outline .metal-static::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  inset: 2.45px;
+  background: #181818;
+  box-shadow: inset 0 0 0 1.45px #09090b;
+}
+
+.metal-outline .metal-static::after {
+  inset: 1px;
+  background: linear-gradient(105deg, #212121 70%, #302f37 96%, #222);
+  box-shadow: none;
+}
+
+.metal-badge .metal-static {
+  background: linear-gradient(111deg, #fff0, #fffc 56%, #fff0),
+    linear-gradient(21deg, #eaeef7, #9192a4 27%, #ffe8d5 31%, #b5cbe9 34%, #fafaff 38%,
+      #c8d4de 72%, #aba5bc 79%, #f9dcb8 81%, #c1e4fc 84%, #e6c1d3 87%, #f5f7fc 91%);
+  box-shadow: inset 0 0 0 0.6px #f9f9ff, -6px -6px 10px -7px #7a98ff5c;
+}
+
+.metal-text .metal-ink {
+  display: block;
+  color: transparent;
+  background: linear-gradient(19deg, #ecf0fb, #78788c 31%, #818097 37%, #ffecd2 42%,
+    #b9d9fd 46%, #c2a8ac 49%, #fffff6 53%, #ced9e4 77%, #9695a2 82%, #f0f2fb 94%);
+  background-clip: text;
+}
+
+.metal-text .metal-sheen {
+  color: white;
+  background: none;
+}
+
+.metal-text .metal-sheen::after {
+  content: attr(data-letters);
+}
+
+.metal-text canvas[data-ready] ~ .metal-ink {
+  background: none;
+}
+
+.metal-surface canvas[data-ready] ~ :is(.metal-static, .metal-sheen) {
+  display: none;
+}
