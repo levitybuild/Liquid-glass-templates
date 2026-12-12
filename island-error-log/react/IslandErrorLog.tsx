@@ -62,10 +62,10 @@ const DATA = {
 };
 
 function createErrorLogViews(): IslandView[] {
-  let E = null;
+  let E: any = null;
   const moodOf = () => (E.count >= E.crit ? 'crit' : E.count >= E.warn ? 'warn' : 'safe');
   function eSync(r: any) {
-    E.count = E.hourly.reduce((a: number, b: number) => a + b, 0);
+    E.count = E.hourly.reduce((a: any, b: any) => a + b, 0);
     const k = moodOf();
     const M = E.moods[k];
     const mx = Math.max(4, ...E.hourly);
@@ -77,28 +77,28 @@ function createErrorLogViews(): IslandView[] {
         swap(s, M.label);
       }
     });
-    r.querySelectorAll('.bars i').forEach((b: any, i: number) => {
+    r.querySelectorAll('.bars i').forEach((b: any, i: any) => {
       b.style.height = Math.max(8, (E.hourly[i] / mx) * 100) + '%';
     });
     r.querySelectorAll('.mo').forEach((p: any) => {
       const a = p._m || [19, 25];
       const b = M.m;
-      tw(0, 1, 900, (t: number) => {
-        const y = a.map((v: number, i: number) => v + (b[i] - v) * t);
+      tw(0, 1, 900, (t: any) => {
+        const y = a.map((v: any, i: any) => v + (b[i] - v) * t);
         p.setAttribute('d', 'M9 ' + y[0] + ' Q16 ' + y[1] + ' 23 ' + y[0]);
         p._m = y;
       }, ez.elastic);
     });
   }
-  function eIni(e: any, d: any, { ev }) {
+  function eIni(e: any, d: any, { ev }: any) {
     if (!E) E = { ...d, hourly: [...d.hourly] };
     ev(() => {
       if (Math.random() < 0.5) {
         E.hourly[23] += 1 + ((Math.random() * 2) | 0);
-        eSync(e: any);
+        eSync(e);
       }
     }, 2600);
-    eSync(e: any);
+    eSync(e);
   }
   return [
     {
@@ -115,7 +115,7 @@ function createErrorLogViews(): IslandView[] {
       h: (d: any) =>
         '<div class="p mood"><div class="glow"></div><div class="r sb"><span class="tag">WIDGET</span><span class="g" style="font-size:12px">' + I$('tri', 10) + ' ' + d.project + ' · ' + d.win + '</span></div>' +
         '<div class="r sb" style="margin-top:12px"><div class="col" style="gap:6px"><div class="r" style="align-items:baseline;gap:8px"><b class="n" style="font-size:58px;letter-spacing:-2px;line-height:1">0</b><span class="g">errors today</span></div><div class="st" style="font-size:13px;color:#d4d4d8;min-height:15px"></div></div>' + face(70) + '</div>' +
-        '<div class="bars" style="margin-top:12px">' + d.hourly.map((_: any, i: number) => '<i style="--i:' + i + '"></i>').join('') + '</div>' +
+        '<div class="bars" style="margin-top:12px">' + d.hourly.map((_: any, i: any) => '<i style="--i:' + i + '"></i>').join('') + '</div>' +
         '<div class="r" style="gap:8px;margin-top:12px;position:relative"><button type="button" class="b" style="flex:1;height:38px" data-a="spike">Spike +</button><button type="button" class="b on" style="flex:1;height:38px" data-a="fix">Resolve</button></div></div>',
       i: (e, d, helpers) => {
         eIni(e, d, helpers);
@@ -123,7 +123,7 @@ function createErrorLogViews(): IslandView[] {
           b.onclick = () => {
             if (b.dataset.a === 'spike') E.hourly[23] += 8 + ((Math.random() * 7) | 0);
             else for (let i = 23; i > 15; i--) E.hourly[i] = 0;
-            eSync(e: any);
+            eSync(e);
           };
         });
       },

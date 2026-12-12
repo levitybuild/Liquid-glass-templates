@@ -35,9 +35,9 @@ const DATA = {
 };
 
 function createMusicViews(): IslandView[] {
-  const MU = { i: 0, t: 62, run: 1 };
+  const MU: any = { i: 0, t: 62, run: true };
   const eqH = () => '<span class="eq' + (MU.run ? '' : ' ps') + '"><i></i><i></i><i></i><i></i></span>';
-  const art = (c: string[]) =>
+  const art = (c: any) =>
     'background:radial-gradient(circle at 28% 22%,#fff6 0,transparent 46%),linear-gradient(135deg,' + c[0] + ',' + c[1] + ')';
   return [
     {
@@ -55,7 +55,7 @@ function createMusicViews(): IslandView[] {
           '<div style="margin-top:18px;position:relative"><div class="trk sk2" style="height:6px"><i class="pg" style="background:#fff;width:0;transition:width .25s linear"><u class="kn"></u></i></div><div class="r sb n g" style="font-size:11px;margin-top:9px"><span class="t0">0:00</span><span class="t1">-0:00</span></div></div>' +
           '<div class="r sb" style="padding:4px 6px 0;position:relative"><button type="button" class="b hr" style="width:40px;height:40px;background:none;color:#8e8e93">' + I$('heart', 20) + '</button><button type="button" class="b pv" style="width:46px;height:46px;background:none">' + I$('prev', 22, 'currentColor') + '</button><button type="button" class="b pp" style="width:60px;height:60px;background:#fff;color:#000">' + I$(MU.run ? 'pause' : 'play', 24, 'currentColor') + '</button><button type="button" class="b nx" style="width:46px;height:46px;background:none">' + I$('next', 22, 'currentColor') + '</button><button type="button" class="b rp" style="width:40px;height:40px;background:none;color:#8e8e93">' + I$('rep', 20) + '</button></div></div>';
       },
-      i: (e: any, d: any, { ev }) => {
+      i: (e: any, d: any, { ev }: any) => {
         const T = d.tracks;
         const r = e.firstChild;
         const pg = e.querySelector('.pg');
@@ -94,7 +94,7 @@ function createMusicViews(): IslandView[] {
           MU.t = Math.max(0, Math.min(1, (x.clientX - b.left) / b.width)) * T[MU.i].d;
           ui();
         };
-        const q = (s: any) => e.querySelector(s: any);
+        const q = (s: any) => e.querySelector(s);
         q('.pp').onclick = () => {
           MU.run = !MU.run;
           q('.pp').innerHTML = I$(MU.run ? 'pause' : 'play', 24, 'currentColor');

@@ -10,26 +10,26 @@ const DATA = {
 };
 
 function createEvChargeViews(): IslandView[] {
-  let C = null;
-  const star = (z: number) =>
+  let C: any = null;
+  const star = (z: any) =>
     '<svg viewBox="0 0 40 40" width="' + z + '" height="' + z + '" fill="none" stroke="#d5d8dc" stroke-width="2"><circle cx="20" cy="20" r="17"/><path d="M20 3v17l-14.7 8.5M20 20l14.7 8.5"/></svg>';
   const car =
     '<svg viewBox="0 0 260 70" width="230" height="62" style="display:block;margin:auto"><path d="M6 56C12 40 60 34 92 30 120 20 166 22 186 36c32 4 52 10 56 20z" fill="#b9c6d6"/><path d="M96 30c26-8 62-8 84 6H92z" fill="#4b5563" opacity=".7"/><circle cx="62" cy="55" r="14" fill="#222"/><circle cx="62" cy="55" r="8" fill="#c9a24a"/><circle cx="198" cy="55" r="14" fill="#222"/><circle cx="198" cy="55" r="8" fill="#c9a24a"/></svg>';
-  function cSync(r, d) {
+  function cSync(r: any, d: any) {
     const p = Math.round(C.pct);
-    r.querySelectorAll('.pc').forEach((n: any) => cnt(n, p, (v: number) => Math.round(v: number) + '%', 700));
+    r.querySelectorAll('.pc').forEach((n: any) => cnt(n, p, (v: any) => Math.round(v) + '%', 700));
     r.querySelectorAll('.arc').forEach((a: any) => (a.style.strokeDashoffset = String(100.5 * (1 - p / 100))));
     r.querySelectorAll('.km').forEach((n: any) => cnt(n, Math.round(p * d.kmPer), Math.round, 700));
     r.querySelectorAll('.lf').forEach((n: any) => (n.textContent = Math.max(0, Math.ceil((100 - p) * d.hPer)) + 'h left'));
     r.querySelectorAll('.bf').forEach((n: any) => (n.style.width = p + '%'));
   }
-  const cIni = (e: any, d: any, { ev }) => {
+  const cIni = (e: any, d: any, { ev }: any) => {
     C = C || { pct: d.pct };
-    setTimeout(() => cSync(e: any, d: any), 150);
+    setTimeout(() => cSync(e, d), 150);
     ev(() => {
       if (C.pct < 100) {
         C.pct++;
-        cSync(e: any, d: any);
+        cSync(e, d);
       }
     }, 1700);
   };

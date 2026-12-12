@@ -25,11 +25,11 @@ function createBreathingViews(): IslandView[] {
       h: (d: any) =>
         '<div class="p" style="--mc:#c6f21b"><div class="glow" style="bottom:-62px;height:100px;opacity:.9;animation:none;transform:scale(1,.6);transition:transform 4s cubic-bezier(.45,0,.55,1)"></div>' +
         '<div style="color:#8a9a5a;font-size:13px">' + d.sub + '</div><div class="r sb" style="margin-top:2px;color:#f2f9c8"><b class="ph" style="font-size:36px;letter-spacing:-1px"></b><b class="n tm" style="font-size:44px;letter-spacing:-1px">0:00</b></div>' +
-        '<div class="r" style="gap:10px;margin-top:14px;position:relative">' + ['x', 'pause', 'pods'].map((k: string) => '<button type="button" class="b" data-k="' + k + '" style="flex:1;height:48px;background:#1e2a14cc;color:#f2f9c8;border-radius:18px">' + I$(k, 20) + '</button>').join('') + '</div></div>',
-      i: (e: any, d: any, { ev, dismiss }) => {
+        '<div class="r" style="gap:10px;margin-top:14px;position:relative">' + ['x', 'pause', 'pods'].map((k: any) => '<button type="button" class="b" data-k="' + k + '" style="flex:1;height:48px;background:#1e2a14cc;color:#f2f9c8;border-radius:18px">' + I$(k, 20) + '</button>').join('') + '</div></div>',
+      i: (e: any, d: any, { ev, dismiss }: any) => {
         let t = d.total;
         let k = 0;
-        let pa = 0;
+        let pa = false;
         const ph = e.querySelector('.ph');
         const tm = e.querySelector('.tm');
         const gl = e.querySelector('.glow');
@@ -40,11 +40,11 @@ function createBreathingViews(): IslandView[] {
           k++;
         };
         set();
-        tm.textContent = mmss(t: number);
+        tm.textContent = mmss(t);
         ev(() => {
           if (pa) return;
           t--;
-          tm.textContent = mmss(t: number);
+          tm.textContent = mmss(t);
           if ((d.total - t) % d.secs === 0) set();
         }, 1000);
         e.querySelectorAll('.b').forEach((b: any) => {
@@ -54,11 +54,11 @@ function createBreathingViews(): IslandView[] {
             else if (q === 'pause') {
               pa = !pa;
               b.innerHTML = I$(pa ? 'play' : 'pause', 20);
-              pop(b: any);
+              pop(b);
               gl.style.opacity = pa ? '0.35' : '0.9';
             } else {
               b.classList.toggle('on');
-              pop(b: any);
+              pop(b);
             }
           };
         });

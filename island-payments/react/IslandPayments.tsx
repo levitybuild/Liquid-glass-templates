@@ -64,10 +64,10 @@ const DATA = {
 };
 
 function createPaymentsViews(): IslandView[] {
-  const eur = (n: any) => Math.round(n: any).toLocaleString('de-DE') + ' €';
-  const logo = (z: number) =>
+  const eur = (n: any) => Math.round(n).toLocaleString('de-DE') + ' €';
+  const logo = (z: any) =>
     '<div style="width:' + z + 'px;height:' + z + 'px;border-radius:50%;background:#1d3fbb;display:grid;place-items:center;font:italic 800 ' + (z * 0.5) + 'px serif;flex:none">P</div>';
-  let PAY = null;
+  let PAY: any = null;
   return [
     {
       c: 1,
@@ -80,19 +80,19 @@ function createPaymentsViews(): IslandView[] {
       s: [372, 322, 40],
       h: (d: any) =>
         '<div class="p"><div class="r sb">' + logo(46) + '<div class="col" style="margin-left:10px;gap:3px"><span class="g" style="font-size:9px;letter-spacing:.1em">RECEIVED</span><b class="n am" style="font-size:17px">0</b></div><div class="dl"><i></i></div><div class="col" style="text-align:right;gap:3px"><span class="g" style="font-size:9px;letter-spacing:.1em">TO</span><b style="font-size:17px">' + d.account + '</b></div></div>' +
-        '<div class="sl">Weekly flow</div><div class="wk">' + d.days.map((x: any, i: number) => '<div><div class="tk"><i data-i="' + i + '"></i></div>' + x + '</div>').join('') + '</div>' +
-        '<div class="sl fp">Fast Pay</div><div class="r sb">' + d.people.map((p: any, i: number) => '<button type="button" class="b av" data-i="' + i + '" style="background:linear-gradient(135deg,' + p.c[0] + ',' + p.c[1] + ')">' + p.n[0] + '</button>').join('') + '</div></div>',
+        '<div class="sl">Weekly flow</div><div class="wk">' + d.days.map((x: any, i: any) => '<div><div class="tk"><i data-i="' + i + '"></i></div>' + x + '</div>').join('') + '</div>' +
+        '<div class="sl fp">Fast Pay</div><div class="r sb">' + d.people.map((p: any, i: any) => '<button type="button" class="b av" data-i="' + i + '" style="background:linear-gradient(135deg,' + p.c[0] + ',' + p.c[1] + ')">' + p.n[0] + '</button>').join('') + '</div></div>',
       i: (e: any, d: any) => {
         PAY = [...d.week];
         const am = e.querySelector('.am');
         let tot = d.amount;
         cnt(am, tot, eur, 1400);
         const fill = () =>
-          e.querySelectorAll('.tk i').forEach((f) => {
+          e.querySelectorAll('.tk i').forEach((f: any) => {
             f.style.height = PAY[Number(f.dataset.i)] * 100 + '%';
           });
         setTimeout(() => {
-          e.querySelectorAll('.tk i').forEach((f, i) => setTimeout(() => (f.style.height = PAY[i] * 100 + '%'), i * 70));
+          e.querySelectorAll('.tk i').forEach((f: any, i: any) => setTimeout(() => (f.style.height = PAY[i] * 100 + '%'), i * 70));
         }, 150);
         e.querySelectorAll('.av').forEach((b: any) => {
           b.onclick = () => {

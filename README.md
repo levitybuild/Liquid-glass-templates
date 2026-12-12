@@ -8,7 +8,7 @@ Standalone, copy-pasteable Liquid Glass UI nodes translated from physics & WebGL
 
 Every interactive effect (`effect.js` / `effect.ts` + `effect.css`) is isolated with zero UI chrome so you can attach it cleanly elsewhere.
 
-## Components (15)
+## Components (26)
 
 | Node | Summary | Effect Module |
 | --- | --- | --- |
@@ -27,3 +27,14 @@ Every interactive effect (`effect.js` / `effect.ts` + `effect.css`) is isolated 
 | `orbital-notch` | 4-edge dockable orbital asset notch with arc carousel & preview | Spring docking + quadratic arc spiral + haptics |
 | `orbital-glass-nav` | Liquid Glass icon navigation notch with WebGL2 optics & settle ripple | WebGL2 glass lenses + orbital snap `gatherPage` ripple |
 | `orbital-glass-flat` | Flat flush-edge liquid glass orbital icon notch with click-only micro-ripple | Flat WebGL2 optics + subtle click `gatherPage` ripple |
+| `plus-fab-reveal` | Floating 48px + trigger with staggered menu reveal & frosted backdrop | Harmonic `linear()` spring curves + rapid-toggle stagger |
+| `island-error-log` | Standalone Vercel-style daily error log Dynamic Island with mood face & bars | Spring shell + SVG `#goo` metaball filter |
+| `island-payments` | Standalone Dynamic Island payments tracker with weekly bars & Fast Pay | Spring shell + SVG `#goo` metaball filter |
+| `island-live-activities` | Standalone cycling Dynamic Island for music, call, message, and charging | Spring shell + SVG `#goo` metaball filter |
+| `island-music` | Standalone Dynamic Island audio player with mood glow & seekable progress | Spring shell + SVG `#goo` metaball filter |
+| `island-streak` | Standalone Dynamic Island streak saver with snap photo picker & send bar | Spring shell + SVG `#goo` metaball filter |
+| `island-match` | Standalone Dynamic Island match notification with fanned cards & CTA | Spring shell + SVG `#goo` metaball filter |
+| `island-breathing` | Standalone Dynamic Island mindful breathing coach with inhale/exhale glow | Spring shell + SVG `#goo` metaball filter |
+| `island-widgets` | Standalone Dynamic Island widgets cycling BTC chart, Tesla charge & match | Spring shell + SVG `#goo` metaball filter |
+| `island-ev-charge` | Standalone 3-stage Dynamic Island EV charging gauge & coupe range telemetry | Spring shell + SVG `#goo` metaball filter |
+| `island-ride` | Standalone Dynamic Island ride tracker with vector route & ETA countdown | Spring shell + SVG `#goo` metaball filter |

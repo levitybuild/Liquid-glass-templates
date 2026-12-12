@@ -21,7 +21,7 @@ const DATA = {
 };
 
 function createMatchViews(): IslandView[] {
-  const ph = (c: string[], i: number) =>
+  const ph = (c: any, i: any) =>
     'background:radial-gradient(circle at ' + (66 + (i % 3) * 6) + '% ' + (26 + (i % 2) * 6) + '%,#fffc 0 8%,transparent 9%),linear-gradient(165deg,' + c[0] + ',' + c[1] + ')';
   return [
     {
@@ -37,7 +37,7 @@ function createMatchViews(): IslandView[] {
         '<div style="position:relative;height:124px"><div class="mp a" style="left:calc(50% - 94px);transform:translateX(-70px) rotate(-18deg) scale(.8);' + ph(d.a.c, 0) + '"><small>' + d.a.n + '</small></div><div class="mp z" style="left:calc(50% - 2px);transform:translateX(70px) rotate(18deg) scale(.8);' + ph(d.b.c, 1) + '"><small>' + d.b.n + '</small></div><div class="hb">' + I$('heart', 19, '#fff') + '</div></div>' +
         '<div style="text-align:center;margin-top:10px;position:relative"><b style="font-size:25px;letter-spacing:-.5px">It’s a match</b><div class="g" style="font-size:13px;margin-top:7px">' + d.line + '</div></div>' +
         '<div class="r" style="gap:8px;margin-top:18px;position:relative"><button type="button" class="b hi" style="flex:1;height:48px;border-radius:17px;background:#fff;color:#000;font-size:15px">Say hello</button><button type="button" class="b ks" style="flex:1;height:48px;border-radius:17px;font-size:15px">Keep swiping</button></div></div>',
-      i: (e: any, _d: any, { dismiss }) => {
+      i: (e: any, _d: any, { dismiss }: any) => {
         setTimeout(() => {
           const a = e.querySelector('.mp.a');
           const z = e.querySelector('.mp.z');

@@ -65,7 +65,7 @@ function createWidgetsViews(): IslandView[] {
     const mx = Math.max(...a);
     return a
       .map(
-        (v: number, i: number) =>
+        (v: any, i: any) =>
           (i ? 'L' : 'M') +
           ((i / (a.length - 1)) * w).toFixed(1) +
           ' ' +
@@ -81,12 +81,12 @@ function createWidgetsViews(): IslandView[] {
         '<div class="r sb" style="margin-top:2px"><b class="n pr" style="font-size:26px;letter-spacing:-.5px">$0</b></div>' +
         '<svg viewBox="0 0 340 62" width="100%" height="56" style="margin-top:4px;overflow:visible"><path class="sk" d="' + spark(d.btc.spark) + '" fill="none" stroke="#22e37a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="transition:stroke-dashoffset 1.6s cubic-bezier(.5,0,.2,1)"/></svg>' +
         '<div class="r" style="gap:8px;margin-top:6px"><button type="button" class="b" style="flex:1;height:36px;border-radius:14px">Send</button><button type="button" class="b" style="flex:1;height:36px;border-radius:14px;background:#a99cf5;color:#000">Receive</button></div></div>',
-      i: (e: any, d: any, { ev }) => {
+      i: (e: any, d: any, { ev }: any) => {
         const pr = e.querySelector('.pr');
         const sk = e.querySelector('.sk');
         const a = [...d.btc.spark];
         let p = d.btc.price;
-        const f = (v: number) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const f = (v: any) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         cnt(pr, p, f, 1300);
         setTimeout(() => (sk.style.strokeDashoffset = '0'), 120);
         ev(() => {
@@ -95,7 +95,7 @@ function createWidgetsViews(): IslandView[] {
           a.push(a[a.length - 1] + (Math.random() - 0.45) * 2.5);
           a.shift();
           sk.style.transition = 'none';
-          sk.setAttribute('d', spark(a: any));
+          sk.setAttribute('d', spark(a));
           cnt(pr, p, f, 500);
         }, 1500);
       },
@@ -106,9 +106,9 @@ function createWidgetsViews(): IslandView[] {
         '<div class="p"><div class="r sb"><b style="color:#e31937;font-size:22px">T</b><span class="r" style="gap:6px;color:#32d74b;font-weight:700"><b class="n pc">0%</b>' + S('<rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 11v2"/><rect x="4.5" y="9.5" width="9" height="5" rx="1" fill="currentColor"/>', 20) + '</span></div>' +
         '<div style="margin-top:-18px"><b style="font-size:14px">' + d.tesla.eta + '</b><div class="g" style="font-size:10px;margin-top:2px">Time until full charge</div></div>' +
         '<svg viewBox="0 0 280 80" width="210" height="62" style="display:block;margin:-6px auto 0"><path d="M14 62L64 34 196 18 262 48 270 62z" fill="#8b9096"/><path d="M64 34L196 18 262 48H40z" fill="#c8ccd0" opacity=".5"/><circle cx="70" cy="62" r="14" fill="#111"/><circle cx="214" cy="62" r="14" fill="#111"/></svg>' +
-        '<div class="r" style="justify-content:center;gap:26px;color:#fff">' + ['lock', 'fan', 'ring', 'car'].map((k: string) => '<button type="button" class="b" style="width:34px;height:30px;background:none;border-radius:10px">' + I$(k, 20) + '</button>').join('') + '</div></div>',
+        '<div class="r" style="justify-content:center;gap:26px;color:#fff">' + ['lock', 'fan', 'ring', 'car'].map((k: any) => '<button type="button" class="b" style="width:34px;height:30px;background:none;border-radius:10px">' + I$(k, 20) + '</button>').join('') + '</div></div>',
       i: (e: any, d: any) => {
-        cnt(e.querySelector('.pc'), d.tesla.pct, (v: number) => Math.round(v: number) + '%', 1300);
+        cnt(e.querySelector('.pc'), d.tesla.pct, (v: any) => Math.round(v) + '%', 1300);
         e.querySelectorAll('.b').forEach((b: any) => {
           b.onclick = () => {
             b.classList.toggle('on');
@@ -134,7 +134,7 @@ function createWidgetsViews(): IslandView[] {
               x.classList.toggle('on', x === b);
               x.style.background = x === b ? '#fff' : '#0008';
             });
-            pop(b: any);
+            pop(b);
           };
         });
       },

@@ -41,12 +41,12 @@ const DATA = {
 };
 
 function createStreakViews(): IslandView[] {
-  let ST = null;
+  let ST: any = null;
   const st0 = (d: any) => (ST = ST || { n: d.streak, left: d.ends, name: d.name, sent: 0, busy: 0 });
   const hm = (s: any) => Math.floor(s / 3600) + 'h ' + String(Math.floor((s % 3600) / 60)).padStart(2, '0') + 'm';
-  const ph = (c: string[], i: number) =>
+  const ph = (c: any, i: any) =>
     'background:radial-gradient(circle at ' + (66 + (i % 3) * 6) + '% ' + (26 + (i % 2) * 6) + '%,#fffc 0 8%,transparent 9%),linear-gradient(165deg,' + c[0] + ',' + c[1] + ')';
-  const stTick = (e: any, d: any, { ev }) => {
+  const stTick = (e: any, d: any, { ev }: any) => {
     const u = () =>
       e.querySelectorAll('.lf').forEach((n: any) => {
         const t = (n.dataset.p || '') + (ST.sent ? 'Streak kept' : hm(ST.left) + ' left');
@@ -67,7 +67,7 @@ function createStreakViews(): IslandView[] {
       c: 1,
       s: [240, 42, 21],
       h: (d: any) => {
-        st0(d: any);
+        st0(d);
         return '<div class="p cp"><span class="r" style="gap:7px;color:#ff9f0a">' + I$('flame', 20, 'currentColor') + '<b class="n sn" style="font-size:16px;color:#fff"></b></span><i class="nt"></i><span class="g n lf" style="font-size:12px;font-weight:600"></span></div>';
       },
       i: stTick,
@@ -75,12 +75,12 @@ function createStreakViews(): IslandView[] {
     {
       s: [372, 0, 40],
       h: (d: any) => {
-        st0(d: any);
+        st0(d);
         return '<div class="p"><div class="r sb"><div class="r" style="gap:12px"><div class="b" style="width:46px;height:46px;background:linear-gradient(135deg,#ffb340,#ff453a);color:#fff">' + I$('flame', 22, 'currentColor') + '</div><div class="col" style="gap:5px"><b style="font-size:17px">Keep your streak</b><span class="g lf" data-p="with ' + d.name + ' · " style="font-size:12px"></span></div></div><div class="col" style="align-items:flex-end"><b class="n sn" style="font-size:32px;line-height:1"></b><span class="g" style="font-size:10px;margin-top:4px;letter-spacing:.1em">DAYS</span></div></div>' +
-          '<div class="sc">' + d.photos.map((p: any, i: number) => '<button type="button" class="b th' + (i ? '' : ' sel') + '" style="' + ph(p.c, i) + '"></button>').join('') + '</div>' +
+          '<div class="sc">' + d.photos.map((p: any, i: any) => '<button type="button" class="b th' + (i ? '' : ' sel') + '" style="' + ph(p.c, i) + '"></button>').join('') + '</div>' +
           '<button type="button" class="b sb_" style="width:100%;height:50px;border-radius:17px;margin-top:6px;background:' + (ST.sent ? '#32d74b' : '#fff') + ';color:#000;font-size:15px"><i class="fl"></i><span class="bt" style="position:relative">' + (ST.sent ? 'Streak kept' : 'Send to ' + d.name) + '</span></button></div>';
       },
-      i: (e, d, helpers) => {
+      i: (e: any, d: any, helpers: any) => {
         stTick(e, d, helpers);
         const sc = e.querySelector('.sc');
         const th = [...e.querySelectorAll('.th')];
