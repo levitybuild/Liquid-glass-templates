@@ -1,0 +1,48 @@
+<div class="font-sans select-none" data-orbital-flat-root>
+  <!-- Subtle Backdrop on Open -->
+  <div
+    id="ogfBackdrop"
+    data-glass-skip
+    class="ogf-backdrop fixed inset-0 z-20 bg-slate-900/10 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- Arc Visual Guide SVG -->
+  <svg
+    id="ogfArcSvg"
+    aria-hidden="true"
+    class="ogf-arc-svg fixed inset-0 z-10 h-full w-full pointer-events-none opacity-0 transition-opacity duration-300"
+  >
+    <path
+      id="ogfArcPath"
+      fill="none"
+      stroke="rgba(37, 99, 235, 0.22)"
+      stroke-width="1.5"
+      stroke-dasharray="5 5"
+    ></path>
+  </svg>
+
+  <!-- Carousel Interactive Layer -->
+  <div
+    id="ogfGestureLayer"
+    class="ogf-gesture-layer fixed inset-0 z-30 overflow-hidden pointer-events-none"
+  ></div>
+
+  <!-- Flat Liquid Glass Activation Notch -->
+  <div
+    id="ogfNotch"
+    class="ogf-notch dock-right"
+    data-glass-host
+    role="button"
+    tabindex="0"
+    aria-label="Toggle Flat Orbital Navigation"
+    aria-expanded="false"
+  >
+    <div
+      id="ogfNotchContent"
+      class="relative z-10 flex flex-col items-center justify-center gap-1.5 pointer-events-none"
+    >
+      <div class="ogf-notch-grip"></div>
+      <span id="ogfNotchCount" class="text-[11px] font-bold tracking-tight">10</span>
+    </div>
+  </div>
+</div>

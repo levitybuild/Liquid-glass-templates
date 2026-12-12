@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { attachOrbitalGlassNav, swapGlassLabel } from './effect';
+import { useEffect, useRef } from 'react';
+import { attachOrbitalGlassNav } from './effect';
 import './effect.css';
 
 export interface OrbitalNavDestination {
@@ -134,19 +134,11 @@ export function OrbitalGlassNav({
   const notchRef = useRef<HTMLDivElement>(null);
   const notchContentRef = useRef<HTMLDivElement>(null);
   const notchCountRef = useRef<HTMLSpanElement>(null);
-  const hudRef = useRef<HTMLDivElement>(null);
-  const hudTitleRef = useRef<HTMLElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const arcSvgRef = useRef<SVGSVGElement>(null);
   const arcPathRef = useRef<SVGPathElement>(null);
   const gestureLayerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const navRef = useRef<{ toggle: (force?: boolean) => void; destroy: () => void } | null>(null);
-
-  const [selectedIdx, setSelectedIdx] = useState(0);
-  const [isOpen, setIsOpen] = useState(false);
-
-  const activeItem = items[selectedIdx] ?? items[0];
 
   useEffect(() => {
     const notchEl = notchRef.current;
@@ -158,39 +150,23 @@ export function OrbitalGlassNav({
       notchEl,
       notchContentEl: notchContentRef.current,
       notchCountEl: notchCountRef.current,
-      hudEl: hudRef.current,
       backdropEl: backdropRef.current,
       arcSvgEl: arcSvgRef.current,
       arcPathEl: arcPathRef.current,
       gestureLayerEl: gestureLayerRef.current,
       itemEls,
-      onSelectIndex: (idx: number) => {
-        setSelectedIdx(idx);
-      },
       onSettleIndex: (idx: number) => {
-        setSelectedIdx(idx);
         const dest = items[idx];
-        if (dest && hudTitleRef.current) {
-          swapGlassLabel(hudTitleRef.current, dest.label);
-        }
         if (dest) onNavigate?.(dest);
       },
       onActivateCenter: (idx: number) => {
         const dest = items[idx];
-        if (dest && hudTitleRef.current) {
-          swapGlassLabel(hudTitleRef.current, dest.label);
-        }
         if (dest) onNavigate?.(dest);
       },
-      onOpenChange: (open: boolean) => {
-        setIsOpen(open);
-      },
     });
-    navRef.current = controller;
 
     return () => {
       controller.destroy();
-      navRef.current = null;
     };
   }, [items.length, fullViewport]);
 
@@ -222,43 +198,6 @@ export function OrbitalGlassNav({
           strokeDasharray="5 5"
         />
       </svg>
-
-      {/* Active Destination Liquid Glass HUD Card */}
-      <div
-        ref={hudRef}
-        data-glass-host=""
-        className={`ogn-hud ${fullViewport ? 'fixed' : 'absolute'} bottom-6 left-6 z-25 max-w-[min(350px,calc(100%-88px))] rounded-[22px] border border-slate-900/10 bg-white/65 px-3.5 py-3 text-slate-900 shadow-lg backdrop-blur-md transition-colors dark:border-white/15 dark:bg-zinc-900/65 dark:text-slate-100`}
-      >
-        <div className="relative z-10 flex items-center gap-3">
-          <div
-            aria-hidden="true"
-            className="flex size-9.5 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400 [&>svg]:size-5"
-          >
-            <NavSvgIcon id={activeItem.id} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-baseline gap-2">
-              <strong ref={hudTitleRef} className="text-sm font-bold tracking-tight">
-                {activeItem.label}
-              </strong>
-              <span className="font-mono text-[11px] font-semibold text-blue-600 dark:text-blue-400">
-                {activeItem.route}
-              </span>
-            </div>
-            <p className="mt-0.5 truncate text-[11.5px] opacity-70">{activeItem.summary}</p>
-          </div>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              navRef.current?.toggle();
-            }}
-            className="shrink-0 cursor-pointer rounded-full border border-blue-500/30 bg-blue-500/15 px-3 py-1.5 text-[11px] font-bold text-blue-600 transition hover:bg-blue-500/25 active:scale-95 dark:text-blue-300"
-          >
-            {isOpen ? 'Close Nav' : 'Open Nav'}
-          </button>
-        </div>
-      </div>
 
       {/* Carousel Interactive Layer */}
       <div

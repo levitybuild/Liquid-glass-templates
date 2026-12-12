@@ -200,11 +200,6 @@ html.dark .ogn-nav-item.is-center {
 [data-orbital-scoped] .ogn-arc-svg,
 [data-orbital-scoped] .ogn-gesture-layer,
 [data-orbital-scoped] .ogn-notch,
-[data-orbital-scoped] .ogn-nav-item,
-[data-orbital-scoped] .ogn-hud {
-  position: absolute !important;
-}
-
-[data-orbital-scoped] .ogn-hud {
+[data-orbital-scoped] .ogn-nav-item {
   position: absolute !important;
 }

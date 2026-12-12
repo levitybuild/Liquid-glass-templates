@@ -14,14 +14,6 @@
   backdrop-filter: none !important;
 }
 
-.ogn-hud[data-glass-tone="light"] {
-  color: #0f172a;
-}
-
-.ogn-hud[data-glass-tone="dark"] {
-  color: #f8fafc;
-}
-
 .ogn-notch {
   position: fixed !important;
   z-index: 40;

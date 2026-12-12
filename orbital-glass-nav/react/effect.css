@@ -14,14 +14,6 @@
   backdrop-filter: none !important;
 }
 
-.ogn-hud[data-glass-tone="light"] {
-  color: #0f172a;
-}
-
-.ogn-hud[data-glass-tone="dark"] {
-  color: #f8fafc;
-}
-
 .ogn-notch {
   position: fixed !important;
   z-index: 40;
@@ -177,7 +169,6 @@ html.dark .ogn-nav-item.is-center {
 [data-orbital-scoped] .ogn-arc-svg,
 [data-orbital-scoped] .ogn-gesture-layer,
 [data-orbital-scoped] .ogn-notch,
-[data-orbital-scoped] .ogn-nav-item,
-[data-orbital-scoped] .ogn-hud {
+[data-orbital-scoped] .ogn-nav-item {
   position: absolute !important;
 }
