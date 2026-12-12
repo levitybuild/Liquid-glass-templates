@@ -1,0 +1,140 @@
+:root {
+  --ink-primary: #111111;
+  --accent-receive: #f97316;
+  --accent-send: #8b5cf6;
+  --accent-swap: #007aff;
+}
+
+html.dark {
+  --ink-primary: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fab-stage {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.fab-action-btn {
+  appearance: none;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 18px 42px -12px rgba(31, 38, 135, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  height: 48px;
+  padding: 0 2px 0 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink-primary);
+}
+
+html.dark .fab-action-btn {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 18px 42px -12px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.fab-action-btn > :not(canvas),
+.fab-trigger > :not(canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+.fab-action-btn:focus-visible {
+  outline: 2px solid var(--accent-swap);
+  outline-offset: 2px;
+}
+
+.fab-action-label {
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.fab-icon-slot {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fab-row[data-action="receive"] .fab-action-icon {
+  color: var(--accent-receive);
+  --icon-tilt: -18deg;
+}
+
+.fab-row[data-action="send"] .fab-action-icon {
+  color: var(--accent-send);
+  --icon-tilt: -22deg;
+}
+
+.fab-row[data-action="swap"] .fab-action-icon {
+  color: var(--accent-swap);
+  --icon-tilt: -30deg;
+}
+
+.fab-trigger {
+  appearance: none;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.52);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: var(--ink-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow:
+    0 20px 44px -10px rgba(31, 38, 135, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+html.dark .fab-trigger {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  box-shadow:
+    0 20px 44px -10px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.fab-trigger:focus-visible {
+  outline: 2px solid var(--accent-swap);
+  outline-offset: 3px;
+}
+
+.fab-plus-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
